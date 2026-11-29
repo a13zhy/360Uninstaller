@@ -45,6 +45,7 @@ public partial class MainPage : ContentPage
         RefreshBootState();
         UpdateSelectedCount();
         ApplyModeState();
+        AdminBadge.IsVisible = Elevation.IsAdmin();
     }
 
     protected override async void OnAppearing()

@@ -29,14 +29,19 @@ public static class ProcessService
             foreach (var a in args) psi.ArgumentList.Add(a);
             using var p = Process.Start(psi);
             if (p == null) return (1, "进程无法启动");
-            var stdout = p.StandardOutput.ReadToEnd();
-            var stderr = p.StandardError.ReadToEnd();
+            var outSb = new StringBuilder();
+            var errSb = new StringBuilder();
+            p.OutputDataReceived += (_, e) => { if (e.Data != null) outSb.AppendLine(e.Data); };
+            p.ErrorDataReceived += (_, e) => { if (e.Data != null) errSb.AppendLine(e.Data); };
+            p.BeginOutputReadLine();
+            p.BeginErrorReadLine();
             if (!p.WaitForExit(timeout))
             {
                 try { p.Kill(); } catch { }
                 return (1, "命令执行超时");
             }
-            return (p.ExitCode, (stdout + stderr).Trim());
+            p.WaitForExit();
+            return (p.ExitCode, (outSb.ToString() + errSb.ToString()).Trim());
         }
         catch (Exception ex)
         {

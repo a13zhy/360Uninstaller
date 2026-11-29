@@ -27,7 +27,7 @@
                 <Label Text="残留清理卫士" FontSize="16" FontAttributes="Bold" VerticalOptions="Center" />
                 <Label x:Name="VersionText" FontSize="11" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
             </HorizontalStackLayout>
-            <Border Grid.Column="1" BackgroundColor="{StaticResource AppSuccessColor}" Opacity="0.12" StrokeShape="Rectangle" Padding="10,4" VerticalOptions="Center">
+            <Border Grid.Column="1" x:Name="AdminBadge" BackgroundColor="{StaticResource AppSuccessColor}" Opacity="0.12" StrokeShape="Rectangle" Padding="10,4" VerticalOptions="Center">
                 <Label Text="管理员" TextColor="{StaticResource AppSuccessColor}" FontSize="11" />
             </Border>
         </Grid>

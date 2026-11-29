@@ -83,22 +83,22 @@ public static class AppCatalog
 
     public static readonly Dictionary<string, string> CategoryIcon = new(StringComparer.OrdinalIgnoreCase)
     {
-        ["shield"] = "bi_shield.svg",
-        ["browser"] = "bi_browser.svg",
-        ["archive"] = "bi_archive.svg",
-        ["image"] = "bi_image.svg",
-        ["wallpaper"] = "bi_wallpaper.svg",
-        ["keyboard"] = "bi_keyboard.svg",
-        ["tool"] = "bi_tool.svg",
-        ["game"] = "bi_game.svg",
-        ["media"] = "bi_media.svg",
-        ["folder"] = "bi_folder.svg",
-        ["process"] = "bi_process.svg",
-        ["service"] = "bi_service.svg",
-        ["task"] = "bi_task.svg",
-        ["reg"] = "bi_reg.svg",
-        ["shortcut"] = "bi_shortcut.svg",
-        ["trash"] = "bi_trash.svg",
+        ["shield"] = "bi_shield.png",
+        ["browser"] = "bi_browser.png",
+        ["archive"] = "bi_archive.png",
+        ["image"] = "bi_image.png",
+        ["wallpaper"] = "bi_wallpaper.png",
+        ["keyboard"] = "bi_keyboard.png",
+        ["tool"] = "bi_tool.png",
+        ["game"] = "bi_game.png",
+        ["media"] = "bi_media.png",
+        ["folder"] = "bi_folder.png",
+        ["process"] = "bi_process.png",
+        ["service"] = "bi_service.png",
+        ["task"] = "bi_task.png",
+        ["reg"] = "bi_reg.png",
+        ["shortcut"] = "bi_shortcut.png",
+        ["trash"] = "bi_trash.png",
     };
 
     public static string IconForKind(string kind) => kind switch
