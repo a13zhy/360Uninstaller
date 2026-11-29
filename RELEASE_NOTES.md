@@ -18,8 +18,8 @@
 
 ## 下载资产
 
-- `ResidualCleaner-v1.3.3.261129(1)-win64.zip`：完整运行目录（exe + 全部 DLL + 资源）+ README + LICENSE + 本说明。
-- `ResidualCleaner-v1.3.3.261129(1)-src.zip`：MAUI 源码（不含 `bin/`、`obj/` 与二进制资源）。
+- `ResidualCleaner-v1.3.3.261129.1.-win64.zip`：完整运行目录（exe + 全部 DLL + 资源）+ README + LICENSE + 本说明。文件名中的 `.1.` 对应版本号 `(1)`，GitHub 会把括号规范化为点号。
+- `ResidualCleaner-v1.3.3.261129.1.-src.zip`：MAUI 源码（不含 `bin/`、`obj/` 与二进制资源）。
 
 ## 已知边界
 
