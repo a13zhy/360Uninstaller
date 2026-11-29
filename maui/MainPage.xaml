@@ -6,16 +6,15 @@
              Title="残留清理卫士">
     <Grid BackgroundColor="{StaticResource AppBackgroundColor}" Padding="12" RowSpacing="10" ColumnSpacing="10">
         <Grid.ColumnDefinitions>
-            <ColumnDefinition Width="140" />
+            <ColumnDefinition Width="184" />
             <ColumnDefinition Width="*" />
-            <ColumnDefinition Width="296" />
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
             <RowDefinition Height="44" />
             <RowDefinition Height="*" />
             <RowDefinition Height="26" />
         </Grid.RowDefinitions>
-        <Grid Grid.Row="0" Grid.Column="1" Grid.ColumnSpan="2" ColumnSpacing="10" VerticalOptions="Center">
+        <Grid Grid.Row="0" Grid.ColumnSpan="2" ColumnSpacing="10" VerticalOptions="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />
@@ -32,19 +31,82 @@
             </Border>
         </Grid>
         <VerticalStackLayout Grid.Row="1" Grid.Column="0" Spacing="4">
-            <Button x:Name="NavClean" Style="{StaticResource NavButton}" Text="软件清理" Clicked="OnNavClick" CommandParameter="Clean" />
-            <Button x:Name="NavBundle" Style="{StaticResource NavButton}" Text="一条龙" Clicked="OnNavClick" CommandParameter="Bundle" />
-            <Button x:Name="NavAbout" Style="{StaticResource NavButton}" Text="关于与更新" Clicked="OnNavClick" CommandParameter="About" />
+            <Button x:Name="NavHome" Style="{StaticResource NavButton}" Text="主页" Clicked="OnNavClick" CommandParameter="Home" />
+            <Button x:Name="Nav360" Style="{StaticResource NavButton}" Text="360 卸载" Clicked="OnNavClick" CommandParameter="360" />
+            <Button x:Name="Nav2345" Style="{StaticResource NavButton}" Text="2345 卸载" Clicked="OnNavClick" CommandParameter="2345" />
+            <Button x:Name="NavSettings" Style="{StaticResource NavButton}" Text="设置" Clicked="OnNavClick" CommandParameter="Settings" />
             <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="10,8" Margin="0,12,0,0" VerticalOptions="End">
                 <VerticalStackLayout Spacing="3">
                     <Label x:Name="BootCardTitle" FontSize="11" FontAttributes="Bold" />
-                    <Label Text="支持 360 / 2345 系软件与小鸟壁纸" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                    <Label Text="未检测到的不展示" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                    <Label Text="只列本机已装项，未检测到的不展示" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
                 </VerticalStackLayout>
             </Border>
         </VerticalStackLayout>
         <Grid Grid.Row="1" Grid.Column="1">
-            <VerticalStackLayout x:Name="CleanPanel" Spacing="10">
+            <VerticalStackLayout x:Name="HomePanel" Spacing="10">
+                <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="14,12">
+                    <VerticalStackLayout Spacing="10">
+                        <Label Text="检测概览" FontSize="13" FontAttributes="Bold" />
+                        <Grid ColumnSpacing="10" RowSpacing="8">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="*" />
+                            </Grid.ColumnDefinitions>
+                            <Border Grid.Column="0" BackgroundColor="{StaticResource AppBackgroundColor}" Padding="12,10">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label x:Name="HomeAppCount" Text="—" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AppAccentColor}" />
+                                    <Label Text="检测到软件" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1" BackgroundColor="{StaticResource AppBackgroundColor}" Padding="12,10">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label x:Name="HomeRunCount" Text="—" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AppSuccessColor}" />
+                                    <Label Text="正在运行" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="0" BackgroundColor="{StaticResource AppBackgroundColor}" Padding="12,10">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label x:Name="HomeItemCount" Text="—" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AppTextColor}" />
+                                    <Label Text="可清理项" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                                </VerticalStackLayout>
+                            </Border>
+                            <Border Grid.Column="1" BackgroundColor="{StaticResource AppBackgroundColor}" Padding="12,10">
+                                <VerticalStackLayout Spacing="4">
+                                    <Label x:Name="HomeSize" Text="—" FontSize="20" FontAttributes="Bold" TextColor="{StaticResource AppTextColor}" />
+                                    <Label Text="占用空间" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                                </VerticalStackLayout>
+                            </Border>
+                        </Grid>
+                        <Grid ColumnSpacing="10">
+                            <Button Grid.Column="0" x:Name="HomeEnter360" Style="{StaticResource PrimaryButton}" Text="进入 360 卸载" Clicked="OnEnterGroup" CommandParameter="360" />
+                            <Button Grid.Column="1" x:Name="HomeEnter2345" Style="{StaticResource GhostButton}" Text="进入 2345 卸载" Clicked="OnEnterGroup" CommandParameter="2345" />
+                        </Grid>
+                    </VerticalStackLayout>
+                </Border>
+                <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="12,10">
+                    <VerticalStackLayout Spacing="6">
+                        <Grid ColumnSpacing="10">
+                            <Label Grid.Column="0" Text="运行状态" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
+                            <Border Grid.Column="1" BackgroundColor="{StaticResource AppSuccessColor}" Opacity="0.12" Padding="6,2">
+                                <Label x:Name="TechBadgeText" Text="待命" FontSize="10" TextColor="{StaticResource AppSuccessColor}" />
+                            </Border>
+                        </Grid>
+                        <Label x:Name="TechState" Text="等待开始" FontSize="12" TextColor="{StaticResource AppAccentColor}" />
+                        <BoxView HeightRequest="1" Color="{StaticResource AppBorderColor}" />
+                        <ScrollView MaximumHeightRequest="88">
+                            <Label x:Name="TechLog" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                        </ScrollView>
+                    </VerticalStackLayout>
+                </Border>
+                <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="12,10">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="解决方案" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
+                        <Label x:Name="SolTitle" Text="被内核驱动拦截" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource AppDangerColor}" />
+                        <VerticalStackLayout x:Name="SolBullets" Spacing="4" />
+                    </VerticalStackLayout>
+                </Border>
+            </VerticalStackLayout>
+            <VerticalStackLayout x:Name="Panel360" Spacing="10" IsVisible="False">
                 <Grid ColumnSpacing="10" VerticalOptions="Center">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
@@ -52,23 +114,14 @@
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
                     <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
-                        <Label Text="选择要卸载的软件" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
-                        <Label x:Name="DetectCount" FontSize="11" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
+                        <Label Text="360 系软件" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label x:Name="DetectCount360" FontSize="11" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
                     </HorizontalStackLayout>
-                    <Button Grid.Column="1" x:Name="RescanButton" Style="{StaticResource GhostButton}" Text="重新检测" Clicked="OnRescanClick" />
-                    <Button Grid.Column="2" x:Name="SelectAllLink" BackgroundColor="Transparent" TextColor="{StaticResource AppAccentColor}" Padding="8,7" Text="全选" Clicked="OnSelectAll" />
+                    <Button Grid.Column="1" x:Name="RescanButton360" Style="{StaticResource GhostButton}" Text="重新检测" Clicked="OnRescanClick" />
+                    <Button Grid.Column="2" x:Name="SelectAll360" BackgroundColor="Transparent" TextColor="{StaticResource AppAccentColor}" Padding="8,7" Text="全选" Clicked="OnSelectAll" CommandParameter="360" />
                 </Grid>
-                <Grid ColumnSpacing="2" BackgroundColor="{StaticResource AppCardColor}" Padding="2">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="*" />
-                    </Grid.ColumnDefinitions>
-                    <Button Grid.Column="0" x:Name="ModeSingleBtn" Text="单项卸载" CornerRadius="2" Padding="14,8" FontSize="11" Clicked="OnModeSelect" CommandParameter="single" />
-                    <Button Grid.Column="1" x:Name="ModeBundleBtn" Text="一条龙·全家桶清除" CornerRadius="2" Padding="14,8" FontSize="11" Clicked="OnModeSelect" CommandParameter="bundle" />
-                </Grid>
-                <Label x:Name="ModeHint" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
                 <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="6,2">
-                    <CollectionView x:Name="AppList" SelectionMode="None" BackgroundColor="Transparent">
+                    <CollectionView x:Name="AppList360" SelectionMode="None" BackgroundColor="Transparent">
                         <CollectionView.ItemTemplate>
                             <DataTemplate x:DataType="vm:AppRowViewModel">
                                 <Grid ColumnSpacing="12" Padding="10,9">
@@ -105,48 +158,69 @@
                         <ColumnDefinition Width="Auto" />
                         <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" x:Name="CleanStats" FontSize="11" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
-                    <Button Grid.Column="1" x:Name="ClearAllButton" Style="{StaticResource GhostButton}" Text="取消选择" Clicked="OnClearAll" />
-                    <Button Grid.Column="2" x:Name="ActionButton" Style="{StaticResource PrimaryButton}" Clicked="OnActionClick" />
+                    <Label Grid.Column="0" x:Name="CleanStats360" FontSize="11" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
+                    <Button Grid.Column="1" x:Name="ClearAll360" Style="{StaticResource GhostButton}" Text="取消选择" Clicked="OnClearAll" CommandParameter="360" />
+                    <Button Grid.Column="2" x:Name="ActionButton360" Style="{StaticResource PrimaryButton}" Clicked="OnActionClick" CommandParameter="360" />
                 </Grid>
             </VerticalStackLayout>
-            <VerticalStackLayout x:Name="BundlePanel" Spacing="10" IsVisible="False">
-                <Label Text="一条龙·全家桶清除" FontSize="14" FontAttributes="Bold" />
-                <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="12,10">
-                    <VerticalStackLayout Spacing="8">
-                        <Label Text="四个步骤按顺序跑，中间不自动重启，每一步都要你确认。" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
-                        <Label Text="1  全量拆解：本机检测到的全部 360 / 2345 系软件，进程→服务→目录→注册表逐层清" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                        <Label Text="2  深度扫盘：扫描各盘一级 360 / 2345 目录、两处 Temp、桌面与下载目录" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                        <Label Text="3  残余复核：残留项列进小窗，逐项勾选后再删，失败项给解决方案" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                        <Label Text="4  开机巡检：可选登记，下次登录在右下角复查一次，结果仍需你确认" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                    </VerticalStackLayout>
-                </Border>
-                <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="12,10">
-                    <Grid ColumnSpacing="10">
-                        <Grid.ColumnDefinitions>
-                            <ColumnDefinition Width="*" />
-                            <ColumnDefinition Width="Auto" />
-                        </Grid.ColumnDefinitions>
-                        <VerticalStackLayout Grid.Column="0" Spacing="4">
-                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
-                                <CheckBox x:Name="BootRegister" CheckedChanged="OnBootToggle" />
-                                <Label Text="登记开机巡检（右下角小窗）" VerticalOptions="Center" />
-                            </HorizontalStackLayout>
-                            <Label x:Name="BootStateText" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                        </VerticalStackLayout>
-                        <Button Grid.Column="1" x:Name="PatrolButton" Style="{StaticResource GhostButton}" Text="立即巡检" Clicked="OnPatrolClick" VerticalOptions="Center" />
-                    </Grid>
+            <VerticalStackLayout x:Name="Panel2345" Spacing="10" IsVisible="False">
+                <Grid ColumnSpacing="10" VerticalOptions="Center">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="*" />
+                        <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
+                    </Grid.ColumnDefinitions>
+                    <HorizontalStackLayout Grid.Column="0" Spacing="8" VerticalOptions="Center">
+                        <Label Text="2345 系软件" FontSize="14" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Label x:Name="DetectCount2345" FontSize="11" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
+                    </HorizontalStackLayout>
+                    <Button Grid.Column="1" x:Name="RescanButton2345" Style="{StaticResource GhostButton}" Text="重新检测" Clicked="OnRescanClick" />
+                    <Button Grid.Column="2" x:Name="SelectAll2345" BackgroundColor="Transparent" TextColor="{StaticResource AppAccentColor}" Padding="8,7" Text="全选" Clicked="OnSelectAll" CommandParameter="2345" />
+                </Grid>
+                <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="6,2">
+                    <CollectionView x:Name="AppList2345" SelectionMode="None" BackgroundColor="Transparent">
+                        <CollectionView.ItemTemplate>
+                            <DataTemplate x:DataType="vm:AppRowViewModel">
+                                <Grid ColumnSpacing="12" Padding="10,9">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                    </Grid.ColumnDefinitions>
+                                    <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" VerticalOptions="Center" />
+                                    <Border Grid.Column="1" WidthRequest="30" HeightRequest="30" BackgroundColor="{StaticResource AppBackgroundColor}" StrokeShape="Rectangle" VerticalOptions="Center" Padding="3">
+                                        <Grid>
+                                            <Image Source="{Binding IconSource}" IsVisible="{Binding HasRealIcon}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" />
+                                            <Image Source="{Binding IconResource}" IsVisible="{Binding ShowFallback}" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" HorizontalOptions="Center" />
+                                        </Grid>
+                                    </Border>
+                                    <VerticalStackLayout Grid.Column="2" Spacing="4">
+                                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                            <Label Text="{Binding Name}" FontSize="12" FontAttributes="Bold" VerticalOptions="Center" />
+                                            <Border IsVisible="{Binding Running}" BackgroundColor="{StaticResource AppSuccessColor}" Opacity="0.12" Padding="6,2">
+                                                <Label Text="运行中" FontSize="10" TextColor="{StaticResource AppSuccessColor}" />
+                                            </Border>
+                                        </HorizontalStackLayout>
+                                        <Label Text="{Binding Detail}" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                                        <Label Text="{Binding Note}" FontSize="10" TextColor="{StaticResource AppAccentColor}" />
+                                    </VerticalStackLayout>
+                                </Grid>
+                            </DataTemplate>
+                        </CollectionView.ItemTemplate>
+                    </CollectionView>
                 </Border>
                 <Grid ColumnSpacing="10" VerticalOptions="Center">
                     <Grid.ColumnDefinitions>
                         <ColumnDefinition Width="*" />
                         <ColumnDefinition Width="Auto" />
+                        <ColumnDefinition Width="Auto" />
                     </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Text="清完会问你要不要重启，20 秒内可撤销" FontSize="11" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
-                    <Button Grid.Column="1" x:Name="BundleButton" Style="{StaticResource PrimaryButton}" Text="开始一条龙清除" Clicked="OnBundleClick" />
+                    <Label Grid.Column="0" x:Name="CleanStats2345" FontSize="11" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
+                    <Button Grid.Column="1" x:Name="ClearAll2345" Style="{StaticResource GhostButton}" Text="取消选择" Clicked="OnClearAll" CommandParameter="2345" />
+                    <Button Grid.Column="2" x:Name="ActionButton2345" Style="{StaticResource PrimaryButton}" Clicked="OnActionClick" CommandParameter="2345" />
                 </Grid>
             </VerticalStackLayout>
-            <VerticalStackLayout x:Name="AboutPanel" Spacing="10" IsVisible="False">
+            <VerticalStackLayout x:Name="SettingsPanel" Spacing="10" IsVisible="False">
                 <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="14,12">
                     <VerticalStackLayout Spacing="8">
                         <Label x:Name="AboutVersion" FontSize="13" FontAttributes="Bold" />
@@ -162,88 +236,92 @@
                         <Label x:Name="UpdateProgress" FontSize="10" TextColor="{StaticResource AppTextSubColor}" IsVisible="False" />
                     </VerticalStackLayout>
                 </Border>
+                <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="14,12">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="开机巡检小窗" FontSize="13" FontAttributes="Bold" />
+                        <Grid ColumnSpacing="10">
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+                            <VerticalStackLayout Grid.Column="0" Spacing="4">
+                                <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                    <CheckBox x:Name="BootRegister" CheckedChanged="OnBootToggle" />
+                                    <Label Text="开启开机巡检小窗" VerticalOptions="Center" />
+                                </HorizontalStackLayout>
+                                <Label x:Name="BootStateText" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                            </VerticalStackLayout>
+                            <Button Grid.Column="1" x:Name="PatrolButton" Style="{StaticResource GhostButton}" Text="立即巡检" Clicked="OnPatrolClick" VerticalOptions="Center" />
+                        </Grid>
+                        <BoxView HeightRequest="1" Color="{StaticResource AppBorderColor}" />
+                        <Label Text="开启后下次登录自动弹出巡检小窗复查残留；只登记计划任务或启动项，不后台常驻、不静默删除，关闭后立即移除登记。" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                    </VerticalStackLayout>
+                </Border>
+                <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="14,12">
+                    <VerticalStackLayout Spacing="6">
+                        <Label Text="安全边界" FontSize="13" FontAttributes="Bold" />
+                        <Label Text="不做后台静默批量删除，清理结果必须你确认后才执行；不默认开机自启、不自动重启、不注册后台服务；被锁住的文件只登记下次开机由系统删除。" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                    </VerticalStackLayout>
+                </Border>
             </VerticalStackLayout>
-        </Grid>
-        <VerticalStackLayout Grid.Row="1" Grid.Column="2" Spacing="10">
-            <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="12,10">
-                <VerticalStackLayout Spacing="6">
+            <Border x:Name="LoadingOverlay" IsVisible="False" BackgroundColor="#99FFFFFF" StrokeShape="Rectangle" HorizontalOptions="Fill" VerticalOptions="Fill" Padding="14">
+                <VerticalStackLayout Spacing="12" HorizontalOptions="Center" VerticalOptions="Center">
+                    <ActivityIndicator x:Name="LoadingIndicator" IsRunning="True" Color="{StaticResource AppAccentColor}" WidthRequest="36" HeightRequest="36" />
+                    <Label x:Name="LoadingText" Text="正在处理…" FontSize="12" TextColor="{StaticResource AppTextSubColor}" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+            <Border x:Name="ResidualOverlay" IsVisible="False"
+                    BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="14,12"
+                    HorizontalOptions="Fill" VerticalOptions="Fill">
+                <VerticalStackLayout Spacing="10">
                     <Grid ColumnSpacing="10">
                         <Grid.ColumnDefinitions>
                             <ColumnDefinition Width="*" />
                             <ColumnDefinition Width="Auto" />
                         </Grid.ColumnDefinitions>
-                        <Label Grid.Column="0" Text="技术面板" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
-                        <Border Grid.Column="1" BackgroundColor="{StaticResource AppSuccessColor}" Opacity="0.12" Padding="6,2">
-                            <Label x:Name="TechBadgeText" Text="待命" FontSize="10" TextColor="{StaticResource AppSuccessColor}" />
-                        </Border>
+                        <Label Grid.Column="0" Text="残余项目" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" />
+                        <Button Grid.Column="1" x:Name="ResidualClose" Style="{StaticResource GhostButton}" Text="关闭" Clicked="OnResidualClose" />
                     </Grid>
-                    <Label x:Name="TechState" Text="演示状态：等待开始" FontSize="12" TextColor="{StaticResource AppAccentColor}" />
-                    <BoxView HeightRequest="1" Color="{StaticResource AppBorderColor}" />
-                    <Label x:Name="TechLine" Text="技术：进程树终止 · taskkill /T /F" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                    <ScrollView MaximumHeightRequest="96">
-                        <Label x:Name="TechLog" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                    </ScrollView>
+                    <Label x:Name="ResidualSummary" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
+                    <Border BackgroundColor="{StaticResource AppBackgroundColor}" Stroke="{StaticResource AppBorderBrush}" Padding="6,2">
+                        <CollectionView x:Name="ResidualList" SelectionMode="None" MaximumHeightRequest="240">
+                            <CollectionView.ItemTemplate>
+                                <DataTemplate x:DataType="vm:ResidualRowViewModel">
+                                    <Grid ColumnSpacing="12" Padding="10,9">
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="*" />
+                                        </Grid.ColumnDefinitions>
+                                        <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" VerticalOptions="Center" />
+                                        <Border Grid.Column="1" WidthRequest="30" HeightRequest="30" BackgroundColor="{StaticResource AppBackgroundColor}" StrokeShape="Rectangle" VerticalOptions="Center" Padding="3">
+                                            <Grid>
+                                                <Image Source="{Binding IconSource}" IsVisible="{Binding HasRealIcon}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" />
+                                                <Image Source="{Binding IconResource}" IsVisible="{Binding ShowFallback}" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" HorizontalOptions="Center" />
+                                            </Grid>
+                                        </Border>
+                                        <VerticalStackLayout Grid.Column="2" Spacing="3">
+                                            <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
+                                                <Label Text="{Binding Label}" FontSize="12" VerticalOptions="Center" />
+                                                <Label Text="{Binding KindLabel}" FontSize="10" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
+                                                <Label Text="{Binding SizeText}" FontSize="10" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
+                                            </HorizontalStackLayout>
+                                            <Label Text="{Binding Target}" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
+                                            <Label Text="{Binding Status}" FontSize="10" TextColor="{StaticResource AppAccentColor}" />
+                                        </VerticalStackLayout>
+                                    </Grid>
+                                </DataTemplate>
+                            </CollectionView.ItemTemplate>
+                        </CollectionView>
+                    </Border>
+                    <Label x:Name="ResidualStatus" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
+                    <Grid ColumnSpacing="10" HorizontalOptions="End">
+                        <Button x:Name="ResidualScan" Style="{StaticResource GhostButton}" Text="深度扫描" Clicked="OnResidualScan" />
+                        <Button x:Name="ResidualClean" Style="{StaticResource PrimaryButton}" Text="清理选中" Clicked="OnResidualClean" />
+                    </Grid>
                 </VerticalStackLayout>
             </Border>
-            <Border BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="12,10">
-                <VerticalStackLayout Spacing="6">
-                    <Label Text="解决方案" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
-                    <Label x:Name="SolTitle" Text="被内核驱动拦截" FontSize="12" FontAttributes="Bold" TextColor="{StaticResource AppDangerColor}" />
-                    <VerticalStackLayout x:Name="SolBullets" Spacing="4" />
-                </VerticalStackLayout>
-            </Border>
-        </VerticalStackLayout>
-        <Border x:Name="ResidualOverlay" Grid.Row="1" Grid.Column="1" IsVisible="False"
-                BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppBorderBrush}" Padding="14,12"
-                HorizontalOptions="Fill" VerticalOptions="Fill">
-            <VerticalStackLayout Spacing="10">
-                <Grid ColumnSpacing="10">
-                    <Grid.ColumnDefinitions>
-                        <ColumnDefinition Width="*" />
-                        <ColumnDefinition Width="Auto" />
-                    </Grid.ColumnDefinitions>
-                    <Label Grid.Column="0" Text="残余项目" FontSize="13" FontAttributes="Bold" VerticalOptions="Center" />
-                    <Button Grid.Column="1" x:Name="ResidualClose" Style="{StaticResource GhostButton}" Text="关闭" Clicked="OnResidualClose" />
-                </Grid>
-                <Label x:Name="ResidualSummary" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
-                <Border BackgroundColor="{StaticResource AppBackgroundColor}" Stroke="{StaticResource AppBorderBrush}" Padding="6,2">
-                    <CollectionView x:Name="ResidualList" SelectionMode="None" MaximumHeightRequest="240">
-                        <CollectionView.ItemTemplate>
-                            <DataTemplate x:DataType="vm:ResidualRowViewModel">
-                                <Grid ColumnSpacing="12" Padding="10,9">
-                                    <Grid.ColumnDefinitions>
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="Auto" />
-                                        <ColumnDefinition Width="*" />
-                                    </Grid.ColumnDefinitions>
-                                    <CheckBox IsChecked="{Binding IsChecked, Mode=TwoWay}" VerticalOptions="Center" />
-                                    <Border Grid.Column="1" WidthRequest="30" HeightRequest="30" BackgroundColor="{StaticResource AppBackgroundColor}" StrokeShape="Rectangle" VerticalOptions="Center" Padding="3">
-                                        <Grid>
-                                            <Image Source="{Binding IconSource}" IsVisible="{Binding HasRealIcon}" WidthRequest="24" HeightRequest="24" VerticalOptions="Center" HorizontalOptions="Center" />
-                                            <Image Source="{Binding IconResource}" IsVisible="{Binding ShowFallback}" WidthRequest="20" HeightRequest="20" VerticalOptions="Center" HorizontalOptions="Center" />
-                                        </Grid>
-                                    </Border>
-                                    <VerticalStackLayout Grid.Column="2" Spacing="3">
-                                        <HorizontalStackLayout Spacing="8" VerticalOptions="Center">
-                                            <Label Text="{Binding Label}" FontSize="12" VerticalOptions="Center" />
-                                            <Label Text="{Binding KindLabel}" FontSize="10" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
-                                            <Label Text="{Binding SizeText}" FontSize="10" TextColor="{StaticResource AppTextSubColor}" VerticalOptions="Center" />
-                                        </HorizontalStackLayout>
-                                        <Label Text="{Binding Target}" FontSize="10" TextColor="{StaticResource AppTextSubColor}" />
-                                        <Label Text="{Binding Status}" FontSize="10" TextColor="{StaticResource AppAccentColor}" />
-                                    </VerticalStackLayout>
-                                </Grid>
-                            </DataTemplate>
-                        </CollectionView.ItemTemplate>
-                    </CollectionView>
-                </Border>
-                <Label x:Name="ResidualStatus" FontSize="11" TextColor="{StaticResource AppTextSubColor}" />
-                <Grid ColumnSpacing="10" HorizontalOptions="End">
-                    <Button x:Name="ResidualScan" Style="{StaticResource GhostButton}" Text="深度扫描" Clicked="OnResidualScan" />
-                    <Button x:Name="ResidualClean" Style="{StaticResource PrimaryButton}" Text="清理选中" Clicked="OnResidualClean" />
-                </Grid>
-            </VerticalStackLayout>
-        </Border>
+        </Grid>
         <Border x:Name="RebootBar" Grid.Row="1" Grid.Column="1" VerticalOptions="End" Margin="0,0,0,8"
                 BackgroundColor="{StaticResource AppCardColor}" Stroke="{StaticResource AppAccentBrush}" Padding="12,10" IsVisible="False">
             <Grid ColumnSpacing="10">
@@ -260,7 +338,7 @@
                 <Button Grid.Column="2" x:Name="RebootUndo" Style="{StaticResource GhostButton}" Text="撤销" Clicked="OnRebootUndo" IsVisible="False" VerticalOptions="Center" />
             </Grid>
         </Border>
-        <Grid Grid.Row="2" Grid.Column="1" Grid.ColumnSpan="2" VerticalOptions="Center">
+        <Grid Grid.Row="2" Grid.ColumnSpan="2" VerticalOptions="Center">
             <Grid.ColumnDefinitions>
                 <ColumnDefinition Width="*" />
                 <ColumnDefinition Width="Auto" />

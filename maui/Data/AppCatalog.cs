@@ -245,6 +245,10 @@ public static class AppCatalog
         Path.Combine(AppPaths.AppData, "Microsoft", "Windows", "Start Menu", "Programs"),
     };
 
+    public static bool Is2345(string key) =>
+        key.StartsWith("2345", StringComparison.OrdinalIgnoreCase) ||
+        string.Equals(key, "haozip", StringComparison.OrdinalIgnoreCase);
+
     public static List<AppDefinition> Apps()
     {
         var list = new List<AppDefinition>

@@ -12,15 +12,14 @@ namespace ResidualCleaner.Maui;
 
 public partial class MainPage : ContentPage
 {
-    private readonly ObservableCollection<AppRowViewModel> _rows = new();
+    private readonly ObservableCollection<AppRowViewModel> _rows360 = new();
+    private readonly ObservableCollection<AppRowViewModel> _rows2345 = new();
+    private readonly List<AppRowViewModel> _allRows = new();
     private readonly ObservableCollection<ResidualRowViewModel> _residualRows = new();
     private readonly Dictionary<string, List<CleanItem>> _itemsByApp = new(StringComparer.OrdinalIgnoreCase);
     private readonly List<CleanItem> _commonItems = new();
     private readonly AppLogger _logger = new();
-    private WorkerService? _worker;
-    private WorkerResult? _lastResult;
     private bool _bootSyncing;
-    private bool _bundleMode;
     private bool _scanned;
     private IDispatcherTimer? _rebootTimer;
     private int _rebootLeft;
@@ -28,11 +27,9 @@ public partial class MainPage : ContentPage
     public MainPage()
     {
         InitializeComponent();
-        AppList.ItemsSource = _rows;
+        AppList360.ItemsSource = _rows360;
+        AppList2345.ItemsSource = _rows2345;
         ResidualList.ItemsSource = _residualRows;
-        ApplyNavState(NavClean, true);
-        ApplyNavState(NavBundle, false);
-        ApplyNavState(NavAbout, false);
 
         _logger.OnLog += AppendLog;
         _logger.Log("残留清理卫士已启动，正在请求管理员权限…");
@@ -43,8 +40,7 @@ public partial class MainPage : ContentPage
         FooterLog.Text = $"日志：{AppPaths.LogFile}";
 
         RefreshBootState();
-        UpdateSelectedCount();
-        ApplyModeState();
+        ApplyNavState(NavHome, true);
         AdminBadge.IsVisible = Elevation.IsAdmin();
     }
 
@@ -53,22 +49,9 @@ public partial class MainPage : ContentPage
         base.OnAppearing();
         if (_scanned) return;
         _scanned = true;
-        await StartScanAsync();
+        await SafeRun(StartScanAsync, "扫描");
     }
 
-    private void OnNavClick(object? sender, EventArgs e)
-    {
-        var tag = (sender as Button)?.CommandParameter?.ToString() ?? "Clean";
-        CleanPanel.IsVisible = tag == "Clean";
-        BundlePanel.IsVisible = tag == "Bundle";
-        AboutPanel.IsVisible = tag == "About";
-
-        ApplyNavState(NavClean, tag == "Clean");
-        ApplyNavState(NavBundle, tag == "Bundle");
-        ApplyNavState(NavAbout, tag == "About");
-    }
-
-    private static Brush B(string key) => (Brush)Application.Current!.Resources[key];
     private static Color C(string key) => (Color)Application.Current!.Resources[key];
 
     private void ApplyNavState(Button btn, bool active)
@@ -77,12 +60,61 @@ public partial class MainPage : ContentPage
         btn.TextColor = active ? C("AppAccentColor") : C("AppTextSubColor");
     }
 
+    private void SwitchPanel(string tag)
+    {
+        HomePanel.IsVisible = tag == "Home";
+        Panel360.IsVisible = tag == "360";
+        Panel2345.IsVisible = tag == "2345";
+        SettingsPanel.IsVisible = tag == "Settings";
+        ApplyNavState(NavHome, tag == "Home");
+        ApplyNavState(Nav360, tag == "360");
+        ApplyNavState(Nav2345, tag == "2345");
+        ApplyNavState(NavSettings, tag == "Settings");
+    }
+
+    private void OnNavClick(object? sender, EventArgs e)
+    {
+        var tag = (sender as Button)?.CommandParameter?.ToString() ?? "Home";
+        SwitchPanel(tag);
+    }
+
+    private void OnEnterGroup(object? sender, EventArgs e)
+    {
+        var tag = (sender as Button)?.CommandParameter?.ToString() ?? "360";
+        SwitchPanel(tag);
+    }
+
+    private void ShowLoading(string text)
+    {
+        LoadingText.Text = text;
+        LoadingIndicator.IsRunning = true;
+        LoadingOverlay.IsVisible = true;
+    }
+
+    private void HideLoading()
+    {
+        LoadingOverlay.IsVisible = false;
+        LoadingIndicator.IsRunning = false;
+    }
+
+    private async Task SafeRun(Func<Task> action, string label)
+    {
+        try { await action(); }
+        catch (Exception ex)
+        {
+            AppendLog($"{label}异常：{ex.Message}");
+            StatusText.Text = $"{label}失败：{ex.Message}";
+            TechState.Text = $"{label}失败";
+        }
+        finally { HideLoading(); }
+    }
+
     private void RefreshBootState()
     {
         _bootSyncing = true;
         var enabled = BootGuard.IsEnabled();
         BootRegister.IsChecked = enabled;
-        BootStateText.Text = enabled ? "计划任务优先，失败退回注册表启动项" : "未开启（计划任务优先，失败退回注册表启动项）";
+        BootStateText.Text = enabled ? "已开启：下次登录自动弹出巡检小窗" : "未开启（计划任务优先，失败退回注册表启动项）";
         BootCardTitle.Text = BootGuard.StateText();
         _bootSyncing = false;
     }
@@ -90,39 +122,50 @@ public partial class MainPage : ContentPage
     private void OnBootToggle(object? sender, CheckedChangedEventArgs e)
     {
         if (_bootSyncing) return;
-        var enable = BootRegister.IsChecked;
-        var (ok, detail) = BootGuard.SyncState(enable);
-        BootStateText.Text = detail;
-        BootCardTitle.Text = BootGuard.StateText();
-        if (!ok)
+        try
         {
-            _bootSyncing = true;
-            BootRegister.IsChecked = BootGuard.IsEnabled();
-            _bootSyncing = false;
+            var enable = BootRegister.IsChecked;
+            var (ok, detail) = BootGuard.SyncState(enable);
+            BootStateText.Text = detail;
+            BootCardTitle.Text = BootGuard.StateText();
+            if (!ok)
+            {
+                _bootSyncing = true;
+                BootRegister.IsChecked = BootGuard.IsEnabled();
+                _bootSyncing = false;
+            }
+        }
+        catch (Exception ex)
+        {
+            BootStateText.Text = "设置失败：" + ex.Message;
         }
     }
 
-    private void OnPatrolClick(object? sender, EventArgs e) => _ = StartResidualAsync();
-
-    private void OnRescanClick(object? sender, EventArgs e) => _ = StartScanAsync();
+    private void OnPatrolClick(object? sender, EventArgs e) => _ = SafeRun(StartResidualAsync, "巡检");
+    private void OnRescanClick(object? sender, EventArgs e) => _ = SafeRun(StartScanAsync, "扫描");
 
     private async Task StartScanAsync()
     {
-        _worker = new WorkerService();
-        Wire(_worker);
+        ShowLoading("正在扫描本机…");
+        var worker = new WorkerService();
+        Wire(worker);
         TechBadgeText.Text = "运行中";
         TechState.Text = "正在扫描本机…";
         StatusText.Text = "正在扫描本机…";
-        await _worker.RunAsync(WorkerMode.Scan);
+        var result = await worker.RunAsync(WorkerMode.Scan);
+        OnScanCompleted(result);
     }
 
     private async Task StartResidualAsync()
     {
-        _worker = new WorkerService();
-        Wire(_worker);
+        ShowLoading("正在巡检本机残留…");
+        var worker = new WorkerService();
+        Wire(worker);
         TechBadgeText.Text = "运行中";
         StatusText.Text = "正在巡检本机残留…";
-        await _worker.RunAsync(WorkerMode.Residual, new WorkerPayload { Deep = true });
+        var result = await worker.RunAsync(WorkerMode.Residual, new WorkerPayload { Deep = true });
+        StatusText.Text = result.Items == null ? "巡检失败：" + result.Error : $"巡检完成：{result.Items.Count} 个残留项。";
+        RenderSolutions(result);
     }
 
     private void Wire(WorkerService worker)
@@ -133,27 +176,6 @@ public partial class MainPage : ContentPage
             TechState.Text = msg;
             StatusText.Text = msg;
         });
-        worker.OnCompleted += result => Dispatcher.Dispatch(() => OnCompleted(result));
-    }
-
-    private void OnCompleted(WorkerResult result)
-    {
-        _lastResult = result;
-        TechBadgeText.Text = "待命";
-        if (result.Mode == WorkerMode.Scan)
-            OnScanCompleted(result);
-        else if (result.Mode == WorkerMode.Residual)
-        {
-            StatusText.Text = result.Items == null ? "巡检失败：" + result.Error : $"巡检完成：{result.Items.Count} 个残留项。";
-            RenderSolutions(result);
-        }
-        else if (result.Mode == WorkerMode.Clean)
-        {
-            ApplyResidualResult(result);
-            RenderSolutions(result);
-        }
-        else
-            RenderSolutions(result);
     }
 
     private void OnScanCompleted(WorkerResult result)
@@ -165,7 +187,9 @@ public partial class MainPage : ContentPage
             return;
         }
 
-        _rows.Clear();
+        _allRows.Clear();
+        _rows360.Clear();
+        _rows2345.Clear();
         _itemsByApp.Clear();
         _commonItems.Clear();
 
@@ -193,7 +217,7 @@ public partial class MainPage : ContentPage
         {
             foreach (var (key, status) in result.Status)
             {
-                if (!status.Installed) continue;
+                if (status == null || !status.Installed) continue;
                 var app = AppCatalog.Apps().FirstOrDefault(a => a.Key == key);
                 if (app == null) continue;
                 _itemsByApp.TryGetValue(key, out var items);
@@ -203,17 +227,25 @@ public partial class MainPage : ContentPage
                     Detail = BuildDetail(items ?? new List<CleanItem>()),
                 };
                 if (row.Running) running++;
-                _rows.Add(row);
+                _allRows.Add(row);
+                if (AppCatalog.Is2345(app.Key)) _rows2345.Add(row); else _rows360.Add(row);
             }
         }
 
         long size = 0;
         if (result.Summary != null && result.Summary.TryGetValue("size", out var s) && s is long l) size = l;
 
-        DetectCount.Text = $"检测到 {_rows.Count} 款";
-        CleanStats.Text = $"{_rows.Count} 款 · {AppPaths.HumanSize(size)} · {running} 款正在运行";
+        HomeAppCount.Text = _allRows.Count.ToString();
+        HomeRunCount.Text = running.ToString();
+        HomeItemCount.Text = (result.Items?.Count ?? 0).ToString();
+        HomeSize.Text = AppPaths.HumanSize(size);
+
+        DetectCount360.Text = $"检测到 {_rows360.Count} 款";
+        DetectCount2345.Text = $"检测到 {_rows2345.Count} 款";
+        CleanStats360.Text = $"{_rows360.Count} 款";
+        CleanStats2345.Text = $"{_rows2345.Count} 款";
         TechState.Text = "演示状态：等待开始";
-        StatusText.Text = $"扫描完成：{_rows.Count} 款已安装，{result.Items?.Count ?? 0} 个可清理项。";
+        StatusText.Text = $"扫描完成：{_allRows.Count} 款已安装，{result.Items?.Count ?? 0} 个可清理项。";
         UpdateSelectedCount();
         RenderSolutions(result);
         _ = LoadAppIconsAsync();
@@ -221,7 +253,7 @@ public partial class MainPage : ContentPage
 
     private async Task LoadAppIconsAsync()
     {
-        var rows = _rows.ToList();
+        var rows = _allRows.ToList();
         foreach (var row in rows)
         {
             var items = _itemsByApp.TryGetValue(row.App.Key, out var list) ? list : null;
@@ -248,100 +280,78 @@ public partial class MainPage : ContentPage
 
     private static string Shorten(string text) => text.Length <= 44 ? text : text[..41] + "…";
 
+    private ObservableCollection<AppRowViewModel> GroupRows(string group) =>
+        group == "2345" ? _rows2345 : _rows360;
+
     private void OnSelectAll(object? sender, EventArgs e)
     {
-        foreach (var row in _rows) row.IsChecked = true;
+        var group = (sender as Button)?.CommandParameter?.ToString() ?? "360";
+        foreach (var row in GroupRows(group)) row.IsChecked = true;
         UpdateSelectedCount();
     }
 
     private void OnClearAll(object? sender, EventArgs e)
     {
-        foreach (var row in _rows) row.IsChecked = false;
+        var group = (sender as Button)?.CommandParameter?.ToString() ?? "360";
+        foreach (var row in GroupRows(group)) row.IsChecked = false;
         UpdateSelectedCount();
     }
 
-    private List<AppRowViewModel> SelectedRows() => _rows.Where(r => r.IsChecked).ToList();
+    private List<AppRowViewModel> SelectedRows(string group) => GroupRows(group).Where(r => r.IsChecked).ToList();
 
     private void UpdateSelectedCount()
     {
-        ActionButton.Text = $"卸载选中（{SelectedRows().Count}）";
+        ActionButton360.Text = $"卸载选中（{SelectedRows("360").Count}）";
+        ActionButton2345.Text = $"卸载选中（{SelectedRows("2345").Count}）";
     }
 
-    private void OnModeSelect(object? sender, EventArgs e)
+    private void OnActionClick(object? sender, EventArgs e)
     {
-        var tag = (sender as Button)?.CommandParameter?.ToString() ?? "single";
-        _bundleMode = tag == "bundle";
-        ApplyModeState();
-    }
-
-    private void ApplyModeState()
-    {
-        var accentColor = C("AppAccentColor");
-        var cardColor = C("AppCardColor");
-        var subColor = C("AppTextSubColor");
-        var borderColor = C("AppBorderColor");
-
-        ModeSingleBtn.BackgroundColor = _bundleMode ? cardColor : accentColor;
-        ModeSingleBtn.TextColor = _bundleMode ? subColor : Colors.White;
-        ModeBundleBtn.BackgroundColor = _bundleMode ? accentColor : cardColor;
-        ModeBundleBtn.TextColor = _bundleMode ? Colors.White : subColor;
-        ModeSingleBtn.BorderColor = borderColor;
-        ModeBundleBtn.BorderColor = borderColor;
-
-        ModeHint.Text = _bundleMode
-            ? "一条龙：卸载全部勾选项，并深度扫盘清理公共目录与启动项"
-            : "单项卸载：只处理勾选项，不动公共残留目录";
-    }
-
-    private async void OnActionClick(object? sender, EventArgs e)
-    {
-        var selected = SelectedRows();
-        if (selected.Count == 0)
+        var group = (sender as Button)?.CommandParameter?.ToString() ?? "360";
+        _ = SafeRun(async () =>
         {
-            StatusText.Text = "请先勾选要清理的产品。";
-            return;
-        }
-        await RunUninstall(selected.Select(r => r.App).ToList(), _bundleMode);
+            var selected = SelectedRows(group);
+            if (selected.Count == 0)
+            {
+                StatusText.Text = "请先勾选要清理的产品。";
+                return;
+            }
+            await RunUninstall(selected.Select(r => r.App).ToList());
+        }, "卸载");
     }
 
-    private async void OnBundleClick(object? sender, EventArgs e)
+    private async Task RunUninstall(List<AppDefinition> selected)
     {
-        var all = _rows.Select(r => r.App).ToList();
-        if (all.Count == 0)
-        {
-            StatusText.Text = "当前没有检测到可清理的产品。";
-            return;
-        }
-        await RunUninstall(all, true);
-    }
-
-    private async Task RunUninstall(List<AppDefinition> selected, bool bundle)
-    {
-        ActionButton.IsEnabled = false;
-        BundleButton.IsEnabled = false;
+        ActionButton360.IsEnabled = false;
+        ActionButton2345.IsEnabled = false;
+        ShowLoading("正在拆解清理勾选项…");
         TechBadgeText.Text = "运行中";
-        StatusText.Text = bundle ? "一条龙清除：正在拆解全部检测项…" : "单项卸载：正在处理勾选项…";
+        StatusText.Text = "正在处理勾选项…";
 
-        var payload = new WorkerPayload
+        try
         {
-            Apps = selected,
-            ItemsByApp = _itemsByApp,
-            ExtraItems = bundle ? _commonItems : null,
-            Deep = bundle,
-        };
+            var payload = new WorkerPayload
+            {
+                Apps = selected,
+                ItemsByApp = _itemsByApp,
+                ExtraItems = _commonItems,
+                Deep = false,
+            };
 
-        _worker = new WorkerService();
-        Wire(_worker);
-        await _worker.RunAsync(WorkerMode.Uninstall, payload);
+            var worker = new WorkerService();
+            Wire(worker);
+            var result = await worker.RunAsync(WorkerMode.Uninstall, payload);
 
-        ActionButton.IsEnabled = true;
-        BundleButton.IsEnabled = true;
-        TechBadgeText.Text = "待命";
-
-        var engine = _lastResult?.Engine;
-        ShowResidual(engine);
-        var didWork = string.IsNullOrEmpty(_lastResult?.Error) && engine != null && (engine.Ok > 0 || engine.Pending > 0);
-        if (didWork) ShowRebootPrompt();
+            ShowResidual(result.Engine);
+            var didWork = string.IsNullOrEmpty(result.Error) && result.Engine != null && (result.Engine.Ok > 0 || result.Engine.Pending > 0);
+            if (didWork) ShowRebootPrompt();
+        }
+        finally
+        {
+            ActionButton360.IsEnabled = true;
+            ActionButton2345.IsEnabled = true;
+            TechBadgeText.Text = "待命";
+        }
     }
 
     private void ShowResidual(EngineResult? engine)
@@ -376,27 +386,36 @@ public partial class MainPage : ContentPage
 
     private void OnResidualClose(object? sender, EventArgs e) => ResidualOverlay.IsVisible = false;
 
-    private async void OnResidualScan(object? sender, EventArgs e)
+    private void OnResidualScan(object? sender, EventArgs e) => _ = SafeRun(async () =>
     {
-        ResidualScan.IsEnabled = false;
-        ResidualStatus.Text = "深度扫描残留文件…";
-        _worker = new WorkerService();
-        Wire(_worker);
-        await _worker.RunAsync(WorkerMode.Residual, new WorkerPayload { Deep = true });
-        ResidualScan.IsEnabled = true;
-    }
+        try
+        {
+            ResidualScan.IsEnabled = false;
+            ShowLoading("正在深度扫描残留…");
+            ResidualStatus.Text = "深度扫描残留文件…";
+            var worker = new WorkerService();
+            Wire(worker);
+            await worker.RunAsync(WorkerMode.Residual, new WorkerPayload { Deep = true });
+        }
+        finally { ResidualScan.IsEnabled = true; HideLoading(); }
+    }, "深度扫描");
 
-    private async void OnResidualClean(object? sender, EventArgs e)
+    private void OnResidualClean(object? sender, EventArgs e) => _ = SafeRun(async () =>
     {
-        var items = _residualRows.Where(r => r.IsChecked).Select(r => r.Item).ToList();
-        if (items.Count == 0) { ResidualStatus.Text = "没有勾选项目。"; return; }
-        ResidualClean.IsEnabled = false;
-        ResidualStatus.Text = $"正在删除 {items.Count} 个项目…";
-        _worker = new WorkerService();
-        Wire(_worker);
-        await _worker.RunAsync(WorkerMode.Clean, new WorkerPayload { Items = items });
-        ResidualClean.IsEnabled = true;
-    }
+        try
+        {
+            var items = _residualRows.Where(r => r.IsChecked).Select(r => r.Item).ToList();
+            if (items.Count == 0) { ResidualStatus.Text = "没有勾选项目。"; return; }
+            ResidualClean.IsEnabled = false;
+            ShowLoading("正在删除勾选项目…");
+            ResidualStatus.Text = $"正在删除 {items.Count} 个项目…";
+            var worker = new WorkerService();
+            Wire(worker);
+            var result = await worker.RunAsync(WorkerMode.Clean, new WorkerPayload { Items = items });
+            ApplyResidualResult(result);
+        }
+        finally { ResidualClean.IsEnabled = true; HideLoading(); }
+    }, "删除");
 
     private void ApplyResidualResult(WorkerResult result)
     {
@@ -440,36 +459,39 @@ public partial class MainPage : ContentPage
 
     private void OnRebootYes(object? sender, EventArgs e)
     {
-        var (ok, detail) = SystemActions.ScheduleReboot(20);
-        if (!ok)
+        try
         {
-            RebootHint.Text = "重启安排失败：" + detail;
-            return;
-        }
-        _rebootLeft = 20;
-        RebootYes.IsVisible = false;
-        RebootUndo.IsVisible = true;
-        RebootTitle.Text = "已安排 20 秒后重启";
-        RebootHint.Text = $"剩余 {_rebootLeft} 秒，点击撤销可取消。";
-
-        _rebootTimer = Dispatcher.CreateTimer();
-        _rebootTimer.Interval = TimeSpan.FromSeconds(1);
-        _rebootTimer.Tick += (_, _) =>
-        {
-            _rebootLeft--;
-            if (_rebootLeft <= 0)
+            var (ok, detail) = SystemActions.ScheduleReboot(20);
+            if (!ok)
             {
-                HideRebootBar();
+                RebootHint.Text = "重启安排失败：" + detail;
                 return;
             }
+            _rebootLeft = 20;
+            RebootYes.IsVisible = false;
+            RebootUndo.IsVisible = true;
+            RebootTitle.Text = "已安排 20 秒后重启";
             RebootHint.Text = $"剩余 {_rebootLeft} 秒，点击撤销可取消。";
-        };
-        _rebootTimer.Start();
+
+            _rebootTimer = Dispatcher.CreateTimer();
+            _rebootTimer.Interval = TimeSpan.FromSeconds(1);
+            _rebootTimer.Tick += (_, _) =>
+            {
+                _rebootLeft--;
+                if (_rebootLeft <= 0) { HideRebootBar(); return; }
+                RebootHint.Text = $"剩余 {_rebootLeft} 秒，点击撤销可取消。";
+            };
+            _rebootTimer.Start();
+        }
+        catch (Exception ex)
+        {
+            RebootHint.Text = "重启安排失败：" + ex.Message;
+        }
     }
 
     private void OnRebootUndo(object? sender, EventArgs e)
     {
-        SystemActions.CancelReboot();
+        try { SystemActions.CancelReboot(); } catch { }
         HideRebootBar();
         StatusText.Text = "已取消重启安排。";
     }
@@ -496,9 +518,7 @@ public partial class MainPage : ContentPage
 
         var first = solutions[0];
         SolTitle.Text = first.Title;
-        SolTitle.TextColor = first.Level == "danger"
-            ? C("AppDangerColor")
-            : C("AppAccentColor");
+        SolTitle.TextColor = first.Level == "danger" ? C("AppDangerColor") : C("AppAccentColor");
         foreach (var step in first.Steps) AddBullet(step);
     }
 

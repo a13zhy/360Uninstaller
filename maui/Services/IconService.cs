@@ -167,13 +167,20 @@ public static class IconService
             if (hIcon == IntPtr.Zero) return null;
             try
             {
-                using var bitmap = System.Drawing.Bitmap.FromHicon(hIcon);
-                using var scaled = new System.Drawing.Bitmap(32, 32);
+                using var icon = System.Drawing.Icon.FromHandle(hIcon);
+                using var src = icon.ToBitmap();
+                if (src == null || src.Width == 0 || src.Height == 0) return null;
+                using var scaled = new System.Drawing.Bitmap(32, 32, System.Drawing.Imaging.PixelFormat.Format32bppArgb);
                 using (var g = System.Drawing.Graphics.FromImage(scaled))
                 {
                     g.InterpolationMode = System.Drawing.Drawing2D.InterpolationMode.HighQualityBicubic;
+                    g.SmoothingMode = System.Drawing.Drawing2D.SmoothingMode.AntiAlias;
+                    g.PixelOffsetMode = System.Drawing.Drawing2D.PixelOffsetMode.HighQuality;
                     g.Clear(System.Drawing.Color.Transparent);
-                    g.DrawImage(bitmap, 0, 0, 32, 32);
+                    var attr = new System.Drawing.Imaging.ImageAttributes();
+                    attr.SetColorMatrix(new System.Drawing.Imaging.ColorMatrix());
+                    g.DrawImage(src, new System.Drawing.Rectangle(0, 0, 32, 32),
+                        0, 0, src.Width, src.Height, System.Drawing.GraphicsUnit.Pixel, attr);
                 }
                 var ms = new MemoryStream();
                 scaled.Save(ms, System.Drawing.Imaging.ImageFormat.Png);

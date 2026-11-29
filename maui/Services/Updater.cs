@@ -49,7 +49,7 @@ public static class Updater
     private static List<int> Normalize(string text)
     {
         var nums = System.Text.RegularExpressions.Regex.Matches(text ?? "", @"\d+")
-            .Select(m => int.Parse(m.Value)).Take(4).ToList();
+            .Select(m => int.Parse(m.Value)).Take(5).ToList();
         return nums.Count > 0 ? nums : new List<int> { 0 };
     }
 

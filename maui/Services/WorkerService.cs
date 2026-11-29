@@ -34,12 +34,13 @@ public sealed class WorkerService
 
     public void RequestStop() => _cts.Cancel();
 
-    public async Task RunAsync(WorkerMode mode, WorkerPayload? payload = null)
+    public async Task<WorkerResult> RunAsync(WorkerMode mode, WorkerPayload? payload = null)
     {
         payload ??= new WorkerPayload();
+        WorkerResult result;
         try
         {
-            WorkerResult result = mode switch
+            result = mode switch
             {
                 WorkerMode.Scan => await DoScanAsync(),
                 WorkerMode.Uninstall => DoUninstall(payload),
@@ -54,8 +55,10 @@ public sealed class WorkerService
         catch (Exception ex)
         {
             OnLog?.Invoke($"任务异常终止：{ex.Message}");
-            OnCompleted?.Invoke(new WorkerResult { Mode = mode, Error = ex.Message });
+            result = new WorkerResult { Mode = mode, Error = ex.Message };
+            OnCompleted?.Invoke(result);
         }
+        return result;
     }
 
     private async Task<WorkerResult> DoScanAsync()
