@@ -1,6 +1,6 @@
-# 残留清理卫士 v1.3.4.261129（.NET MAUI 版，正式版）
+# 残留清理卫士 v1.3.3.261129(1)（.NET MAUI 版，正式版）
 
-在 v1.3.3.261129 基础上重构导航结构、修复删除崩溃、完善更新链路与图标透明效果。源码位于 `maui/` 子目录。
+在 v1.3.3.261129 基础上重构导航结构、修复删除崩溃、完善更新链路与图标透明效果；括号内为同日修订 build 序号。源码位于 `maui/` 子目录。
 
 ## 本版改动
 
@@ -18,8 +18,8 @@
 
 ## 下载资产
 
-- `ResidualCleaner-v1.3.4.261129-win64.zip`：完整运行目录（exe + 全部 DLL + 资源）+ README + LICENSE + 本说明。
-- `ResidualCleaner-v1.3.4.261129-src.zip`：MAUI 源码（不含 `bin/`、`obj/` 与二进制资源）。
+- `ResidualCleaner-v1.3.3.261129(1)-win64.zip`：完整运行目录（exe + 全部 DLL + 资源）+ README + LICENSE + 本说明。
+- `ResidualCleaner-v1.3.3.261129(1)-src.zip`：MAUI 源码（不含 `bin/`、`obj/` 与二进制资源）。
 
 ## 已知边界
 
