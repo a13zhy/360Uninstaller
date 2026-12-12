@@ -1,0 +1,18 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <RootNamespace>ResidualCleaner.Cli</RootNamespace>
+    <AssemblyName>rc</AssemblyName>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Version>1.3.12</Version>
+    <Company>a13zhy</Company>
+    <Product>残留清理者 · 命令行</Product>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ResidualCleaner.Core\ResidualCleaner.Core.csproj" />
+  </ItemGroup>
+</Project>
