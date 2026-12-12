@@ -8,6 +8,10 @@
 - 规则库在线地址改为 `raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/apps.json`。
 - 数据目录保持 `%LOCALAPPDATA%\ResidualCleaner` 不变，升级不丢配置、隔离区、登录状态。
 
+### 仓库
+- 公开清理引擎源码：`src/ResidualCleaner.Core` 与命令行示例 `src/ResidualCleaner.Cli`（`rc`），可在 .NET 8 下直接构建运行。
+- 界面、账号、评价专区、授权校验与云端接口仍不公开；旧 MAUI 源码目录已从仓库移除。
+
 ## v1.3.11.261212（预览版 · 非生产就绪）
 
 ### 新增
