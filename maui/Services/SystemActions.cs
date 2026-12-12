@@ -10,7 +10,7 @@ public static class SystemActions
         var delay = Math.Clamp(delaySeconds, 5, 120);
         try
         {
-            var psi = new ProcessStartInfo("shutdown", $"/r /t {delay} /c \"残留清理卫士：清理已完成，系统将在倒计时结束后重启\"")
+            var psi = new ProcessStartInfo("shutdown", $"/r /t {delay} /c \"残留清理者：清理已完成，系统将在倒计时结束后重启\"")
             {
                 CreateNoWindow = true,
                 UseShellExecute = false,

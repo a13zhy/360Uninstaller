@@ -1,4 +1,4 @@
-# 残留清理卫士 · .NET MAUI 版（maui/）
+# 残留清理者 · .NET MAUI 版（maui/）
 
 本目录是同一清理工具的 .NET 8 MAUI 跨平台重写版源码。仓库根目录的 Python / PySide6 版本仍为旧版，二者并存，互不影响。
 

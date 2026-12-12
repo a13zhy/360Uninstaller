@@ -9,7 +9,7 @@
 		<ImplicitUsings>enable</ImplicitUsings>
 		<Nullable>enable</Nullable>
 		<WindowsPackageType>None</WindowsPackageType>
-		<ApplicationTitle>残留清理卫士</ApplicationTitle>
+		<ApplicationTitle>残留清理者</ApplicationTitle>
 		<ApplicationId>com.a13zhy.residualcleaner</ApplicationId>
 		<ApplicationDisplayVersion>1.3.3</ApplicationDisplayVersion>
 		<ApplicationVersion>261129</ApplicationVersion>

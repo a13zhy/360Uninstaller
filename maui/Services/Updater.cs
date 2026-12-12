@@ -27,7 +27,7 @@ public sealed class ReleaseInfo
 
 public static class Updater
 {
-    private const string Repo = "a13zhy/360Uninstaller";
+    private const string Repo = "a13zhy/ResidualCleaner";
     private static readonly string ApiLatest = $"https://api.github.com/repos/{Repo}/releases/latest";
     public static readonly string ReleasePage = $"https://github.com/{Repo}/releases";
     private static readonly string UserAgent = $"{AppPaths.AppNameEn}/{AppPaths.AppVersion}";

@@ -4,7 +4,7 @@ namespace ResidualCleaner.Maui.Services;
 
 public static class AppPaths
 {
-    public static string AppName { get; } = "残留清理卫士";
+    public static string AppName { get; } = "残留清理者";
     public static string AppNameEn { get; } = "ResidualCleaner";
     public static string AppVersion { get; } = "1.3.3.261129(1)";
     public static string Tagline { get; } = "Windows 深度卸载与残留清理";

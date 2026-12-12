@@ -1,4 +1,12 @@
-# 残留清理卫士 · 版本说明
+# 残留清理者 · 版本说明
+
+## v1.3.12.261212（预览版 · 非生产就绪）
+
+### 更名
+- 产品中文名由旧名统一改为 **残留清理者**，窗口标题、头部、报告抬头、重启提示、安装包、开始菜单与卸载项全部同步。
+- GitHub 仓库更名为 `ResidualCleaner`（旧地址 301 跳转仍可用，老客户端的更新检查不受影响）。
+- 规则库在线地址改为 `raw.githubusercontent.com/a13zhy/ResidualCleaner/main/rules/apps.json`。
+- 数据目录保持 `%LOCALAPPDATA%\ResidualCleaner` 不变，升级不丢配置、隔离区、登录状态。
 
 ## v1.3.11.261212（预览版 · 非生产就绪）
 

@@ -249,7 +249,7 @@ public static class RegistryService
 
             var lines = new List<string>
             {
-                "@echo off", "chcp 65001 >nul", "title 残留清理卫士 - 安全模式清理",
+                "@echo off", "chcp 65001 >nul", "title 残留清理者 - 安全模式清理",
                 "echo 正在删除残留注册表项（仅删除下列清单中的项目）...", "echo.",
             };
             foreach (var path in unique)

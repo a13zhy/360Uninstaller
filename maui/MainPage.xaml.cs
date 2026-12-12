@@ -32,7 +32,7 @@ public partial class MainPage : ContentPage
         ResidualList.ItemsSource = _residualRows;
 
         _logger.OnLog += AppendLog;
-        _logger.Log("残留清理卫士已启动，正在请求管理员权限…");
+        _logger.Log("残留清理者已启动，正在请求管理员权限…");
 
         VersionText.Text = $"v{AppPaths.AppVersion}";
         AboutVersion.Text = $"版本 {AppPaths.AppVersion}";
