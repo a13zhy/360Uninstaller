@@ -1,0 +1,103 @@
+{
+  "version": 7,
+  "updated": "2026-12-12",
+  "apps": [
+    {
+      "key": "360safe",
+      "keywords": ["360安全卫士极速版"],
+      "dirs": ["%ProgramFiles(x86)%\\360\\360Safe\\deepscan", "%ProgramData%\\360safe\\deepscan"],
+      "tasks": ["360安全卫士极速版"],
+      "services": ["360Antivirus"]
+    },
+    {
+      "key": "360se",
+      "keywords": ["360se6"],
+      "dirs": ["%APPDATA%\\360se6", "%LOCALAPPDATA%\\360Chrome\\Chrome\\Application"],
+      "processes": ["360se6.exe"]
+    },
+    {
+      "key": "360chromex",
+      "dirs": ["%LOCALAPPDATA%\\360ChromeX\\Chrome\\Application"],
+      "processes": ["360ChromeX.exe"]
+    },
+    {
+      "key": "360zip",
+      "dirs": ["%LOCALAPPDATA%\\360zip", "%APPDATA%\\360zip"],
+      "processes": ["360zip.exe", "360ZIP.exe"]
+    },
+    {
+      "key": "2345explorer",
+      "dirs": ["%LOCALAPPDATA%\\2345Explorer\\User Data"],
+      "processes": ["2345Explorer.exe"]
+    },
+    {
+      "key": "haozip",
+      "dirs": ["%APPDATA%\\2345Haozip", "%LOCALAPPDATA%\\2345Haozip"],
+      "processes": ["HaoZip.exe", "HaoZipC.exe"]
+    },
+    {
+      "key": "qq",
+      "keywords": ["QQNT"],
+      "dirs": ["%LOCALAPPDATA%\\Tencent\\QQNT", "%APPDATA%\\Tencent\\QQ", "%USERPROFILE%\\Documents\\Tencent Files"],
+      "processes": ["QQ.exe", "QQScLauncher.exe", "QQNT.exe"],
+      "regs": ["HKCU\\Software\\Tencent\\QQNT"]
+    },
+    {
+      "key": "wechat",
+      "keywords": ["xwechat"],
+      "dirs": ["%APPDATA%\\Tencent\\xwechat", "%LOCALAPPDATA%\\Tencent\\xwechat", "%USERPROFILE%\\Documents\\xwechat_files"],
+      "processes": ["Weixin.exe", "WeChatAppEx.exe", "WeChat.exe"],
+      "regs": ["HKCU\\Software\\Tencent\\WeChat", "HKCU\\Software\\Tencent\\xwechat"]
+    },
+    {
+      "key": "qqbrowser",
+      "dirs": ["%LOCALAPPDATA%\\Tencent\\QQBrowser\\User Data"],
+      "processes": ["QQBrowser.exe"]
+    },
+    {
+      "key": "wemeet",
+      "dirs": ["%APPDATA%\\Tencent\\WeMeet", "%LOCALAPPDATA%\\Tencent\\WeMeet"],
+      "processes": ["wemeetapp.exe"]
+    },
+    {
+      "key": "qqmusic",
+      "dirs": ["%LOCALAPPDATA%\\Tencent\\QQMusic", "%APPDATA%\\Tencent\\QQMusic"],
+      "processes": ["QQMusic.exe"]
+    },
+    {
+      "key": "tencentvideo",
+      "dirs": ["%APPDATA%\\Tencent\\QQLive", "%LOCALAPPDATA%\\Tencent\\QQLive"],
+      "processes": ["QQLive.exe", "qqlive.exe"]
+    },
+    {
+      "key": "qqpcmgr",
+      "dirs": ["%ProgramData%\\Tencent\\QQPCMgr", "%APPDATA%\\Tencent\\QQPCMgr"],
+      "processes": ["QQPCTray.exe", "QQPCMgr.exe"],
+      "services": ["QQPCRTP", "QQPCMgr"]
+    },
+    {
+      "key": "wps",
+      "keywords": ["kingsoft", "wpscloudsvr"],
+      "dirs": ["%APPDATA%\\kingsoft\\office6", "%LOCALAPPDATA%\\Kingsoft\\WPS Office", "%ProgramData%\\Kingsoft\\office6"],
+      "processes": ["wps.exe", "et.exe", "wpp.exe", "wpscloudsvr.exe", "ksolaunch.exe"],
+      "services": ["WPSCloudSvr"],
+      "tasks": ["WPS Office 云服务", "Kingsoft WPS Update"]
+    },
+    {
+      "key": "kav",
+      "dirs": ["%ProgramData%\\Kingsoft\\Antivirus", "%APPDATA%\\Kingsoft\\Antivirus"],
+      "processes": ["kxescore.exe", "kxetray.exe"],
+      "services": ["kxescore", "kxetray", "kisknl"]
+    },
+    {
+      "key": "liebao",
+      "dirs": ["%LOCALAPPDATA%\\Kingsoft\\Liebao\\User Data", "%APPDATA%\\Kingsoft\\Liebao"],
+      "processes": ["liebao.exe"]
+    },
+    {
+      "key": "ktyping",
+      "dirs": ["%APPDATA%\\Kingsoft\\TypeEasy"],
+      "processes": ["TypeEasy.exe"]
+    }
+  ]
+}
