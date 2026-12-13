@@ -5,3 +5,5 @@ obj/
 *.pdb
 *.user
 .DS_Store
+# 本机运营后台（内置密钥，不入库）
+admin/
