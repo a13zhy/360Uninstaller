@@ -1,13 +1,13 @@
 {
-  "version": 7,
-  "updated": "2026-12-12",
+  "version": 8,
+  "updated": "2026-12-13",
   "apps": [
     {
       "key": "360safe",
       "keywords": ["360安全卫士极速版"],
       "dirs": ["%ProgramFiles(x86)%\\360\\360Safe\\deepscan", "%ProgramData%\\360safe\\deepscan"],
-      "tasks": ["360安全卫士极速版"],
-      "services": ["360Antivirus"]
+      "services": ["360Antivirus"],
+      "tasks": ["360安全卫士极速版"]
     },
     {
       "key": "360se",
@@ -27,8 +27,8 @@
     },
     {
       "key": "2345explorer",
-      "dirs": ["%LOCALAPPDATA%\\2345Explorer\\User Data"],
-      "processes": ["2345Explorer.exe"]
+      "dirs": ["%LOCALAPPDATA%\\2345Explorer\\User Data", "%ProgramData%\\2345\\2345Explorer", "%APPDATA%\\2345Explorer"],
+      "processes": ["2345Explorer.exe", "2345ExplorerHelper.exe"]
     },
     {
       "key": "haozip",
@@ -38,7 +38,7 @@
     {
       "key": "qq",
       "keywords": ["QQNT"],
-      "dirs": ["%LOCALAPPDATA%\\Tencent\\QQNT", "%APPDATA%\\Tencent\\QQ", "%USERPROFILE%\\Documents\\Tencent Files"],
+      "dirs": ["%LOCALAPPDATA%\\Tencent\\QQNT", "%APPDATA%\\Tencent\\QQ", "%USERPROFILE%\\Documents\\Tencent Files", "%ProgramData%\\Tencent\\QQ", "%ProgramData%\\Tencent\\QQNT"],
       "processes": ["QQ.exe", "QQScLauncher.exe", "QQNT.exe"],
       "regs": ["HKCU\\Software\\Tencent\\QQNT"]
     },
@@ -78,7 +78,7 @@
     {
       "key": "wps",
       "keywords": ["kingsoft", "wpscloudsvr"],
-      "dirs": ["%APPDATA%\\kingsoft\\office6", "%LOCALAPPDATA%\\Kingsoft\\WPS Office", "%ProgramData%\\Kingsoft\\office6"],
+      "dirs": ["%APPDATA%\\kingsoft\\office6", "%LOCALAPPDATA%\\Kingsoft\\WPS Office", "%ProgramData%\\Kingsoft\\office6", "%APPDATA%\\Kingsoft\\office6\\addons"],
       "processes": ["wps.exe", "et.exe", "wpp.exe", "wpscloudsvr.exe", "ksolaunch.exe"],
       "services": ["WPSCloudSvr"],
       "tasks": ["WPS Office 云服务", "Kingsoft WPS Update"]
@@ -98,6 +98,117 @@
       "key": "ktyping",
       "dirs": ["%APPDATA%\\Kingsoft\\TypeEasy"],
       "processes": ["TypeEasy.exe"]
+    },
+    {
+      "key": "2345ys",
+      "name": "2345 影视大全",
+      "desc": "影视客户端、下载缓存与广告组件",
+      "brand": "2345",
+      "category": "media",
+      "dirs": ["%ProgramFiles(x86)%\\2345Soft\\2345Video", "%ProgramFiles%\\2345Soft\\2345Video", "%LOCALAPPDATA%\\2345Video", "%APPDATA%\\2345Video"],
+      "processes": ["2345Video.exe", "2345YS.exe"]
+    },
+    {
+      "key": "2345weather",
+      "name": "2345 天气王",
+      "desc": "天气客户端、桌面挂件与推送组件",
+      "brand": "2345",
+      "category": "tool",
+      "dirs": ["%ProgramFiles(x86)%\\2345Soft\\2345Weather", "%LOCALAPPDATA%\\2345Weather", "%APPDATA%\\2345Weather"],
+      "processes": ["2345Weather.exe"]
+    },
+    {
+      "key": "2345novel",
+      "name": "2345 小说",
+      "desc": "小说阅读客户端与离线书库",
+      "brand": "2345",
+      "category": "tool",
+      "dirs": ["%ProgramFiles(x86)%\\2345Soft\\2345Novel", "%LOCALAPPDATA%\\2345Novel", "%APPDATA%\\2345Novel"],
+      "processes": ["2345Novel.exe"]
+    },
+    {
+      "key": "2345wallpaper",
+      "name": "2345 壁纸",
+      "desc": "壁纸客户端、图库缓存与桌面挂件",
+      "brand": "2345",
+      "category": "wallpaper",
+      "dirs": ["%ProgramFiles(x86)%\\2345Soft\\2345Wallpaper", "%LOCALAPPDATA%\\2345Wallpaper", "%APPDATA%\\2345Wallpaper"],
+      "processes": ["2345Wallpaper.exe"]
+    },
+    {
+      "key": "2345zhuangji",
+      "name": "2345 装机大师",
+      "desc": "装机助手、系统重装与驱动分发组件",
+      "brand": "2345",
+      "category": "tool",
+      "dirs": ["%ProgramFiles(x86)%\\2345Soft\\2345Zhuangji", "%LOCALAPPDATA%\\2345Zhuangji", "%APPDATA%\\2345Zhuangji"],
+      "processes": ["2345Zhuangji.exe", "2345SetupMaster.exe"]
+    },
+    {
+      "key": "2345chrome",
+      "dirs": ["%ProgramData%\\2345\\2345Chrome", "%APPDATA%\\2345Chrome"],
+      "processes": ["2345Chrome.exe"]
+    },
+    {
+      "key": "wetype",
+      "name": "微信输入法",
+      "desc": "输入法主程序、词库与云同步组件",
+      "brand": "tn",
+      "category": "keyboard",
+      "dirs": ["%ProgramFiles%\\Tencent\\WeType", "%ProgramFiles(x86)%\\Tencent\\WeType", "%LOCALAPPDATA%\\Tencent\\WeType", "%APPDATA%\\Tencent\\WeType"],
+      "processes": ["WeType.exe", "WeTypeService.exe"],
+      "regs": ["HKCU\\Software\\Tencent\\WeType"]
+    },
+    {
+      "key": "weiyun",
+      "name": "腾讯微云",
+      "desc": "同步客户端、本地缓存与虚拟盘服务",
+      "brand": "tn",
+      "category": "tool",
+      "dirs": ["%ProgramFiles%\\Tencent\\Weiyun", "%ProgramFiles(x86)%\\Tencent\\Weiyun", "%LOCALAPPDATA%\\Tencent\\Weiyun", "%APPDATA%\\Tencent\\Weiyun"],
+      "processes": ["Weiyun.exe", "WeiyunSync.exe"],
+      "regs": ["HKCU\\Software\\Tencent\\Weiyun"]
+    },
+    {
+      "key": "qqplayer",
+      "name": "QQ 影音",
+      "desc": "影音播放器与关联文件格式注册",
+      "brand": "tn",
+      "category": "media",
+      "dirs": ["%ProgramFiles(x86)%\\Tencent\\QQPlayer", "%ProgramFiles%\\Tencent\\QQPlayer", "%APPDATA%\\Tencent\\QQPlayer", "%LOCALAPPDATA%\\Tencent\\QQPlayer"],
+      "processes": ["QQPlayer.exe"],
+      "regs": ["HKCU\\Software\\Tencent\\QQPlayer"]
+    },
+    {
+      "key": "qqpinyin",
+      "name": "QQ 拼音输入法",
+      "desc": "输入法主程序、词库与皮肤组件",
+      "brand": "tn",
+      "category": "keyboard",
+      "dirs": ["%ProgramFiles(x86)%\\Tencent\\QQPinyin", "%ProgramFiles%\\Tencent\\QQPinyin", "%APPDATA%\\Tencent\\QQPinyin"],
+      "processes": ["QQPinyin.exe", "QQPYConfig.exe"],
+      "regs": ["HKCU\\Software\\Tencent\\QQPinyin"]
+    },
+    {
+      "key": "drivergenius",
+      "name": "驱动精灵",
+      "desc": "驱动检测、下载安装与硬件检测组件",
+      "brand": "ks",
+      "category": "tool",
+      "dirs": ["%ProgramFiles(x86)%\\DriverGenius", "%ProgramFiles%\\DriverGenius", "%ProgramData%\\DriverGenius", "%APPDATA%\\DriverGenius"],
+      "processes": ["DriverGenius.exe", "DrvGenius.exe", "DgService.exe"],
+      "services": ["DriverGenius"],
+      "regs": ["HKLM\\SOFTWARE\\WOW6432Node\\DriverGenius"]
+    },
+    {
+      "key": "powerword",
+      "name": "金山词霸",
+      "desc": "词典主程序、离线词库与取词组件",
+      "brand": "ks",
+      "category": "tool",
+      "dirs": ["%ProgramFiles(x86)%\\Kingsoft\\PowerWord", "%ProgramFiles%\\Kingsoft\\PowerWord", "%APPDATA%\\Kingsoft\\PowerWord", "%ProgramData%\\Kingsoft\\PowerWord"],
+      "processes": ["PowerWord.exe", "XDICT.exe"],
+      "regs": ["HKCU\\Software\\Kingsoft\\PowerWord"]
     }
   ]
 }
