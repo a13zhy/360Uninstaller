@@ -8,6 +8,9 @@
 [![下载量](https://img.shields.io/github/downloads/a13zhy/ResidualCleaner/total?label=%E4%B8%8B%E8%BD%BD)](https://github.com/a13zhy/ResidualCleaner/releases)
 [![平台](https://img.shields.io/badge/Windows-10%20%2F%2011%20x64-0078D6)](#%E8%BF%90%E8%A1%8C%E8%A6%81%E6%B1%82)
 [![.NET](https://img.shields.io/badge/.NET-8-512BD4)](#%E8%BF%90%E8%A1%8C%E8%A6%81%E6%B1%82)
+[![在线介绍页](https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E4%BB%8B%E7%BB%8D%E9%A1%B5-GitHub%20Pages-2ea44f)](https://a13zhy.github.io/ResidualCleaner/)
+
+> 网页版介绍与权益单：[a13zhy.github.io/ResidualCleaner](https://a13zhy.github.io/ResidualCleaner/) —— 不用装软件也能转发给朋友。
 
 ![主页](docs/home.png)
 
