@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>残留清理者 · 卸载之后，才是清理</title>
+<meta name="description" content="残留清理者：360 / 2345 / 腾讯 / 金山四系全家桶残留专治。53 款适配，删除前先进隔离区保留 7 天、随时还原，卸载前后快照对比，24 小时防写回。个人版 ¥9.9 买断，机房 / 装机店 ¥19.9 十台。" />
+<meta name="keywords" content="残留清理者,卸载残留,360卸载,2345卸载,腾讯软件卸载,金山卸载,隔离区还原,Windows清理工具" />
+<meta name="theme-color" content="#0f1115" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="残留清理者" />
+<meta property="og:title" content="残留清理者 · 卸载之后，才是清理" />
+<meta property="og:description" content="四系 53 款国产全家桶残留专治：隔离区 7 天可还原、卸载前后四张快照对比、24 小时防写回、机房批量静默执行。" />
+<meta property="og:image" content="pro-poster.png" />
+<meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="icon" href="home.png" />
+<style>
+
+  :root{
+    --ink:#15171b;
+    --ink-2:#3d434d;
+    --ink-3:#6b7280;
+    --line:#e3e6ea;
+    --line-2:#eef0f3;
+    --bg:#ffffff;
+    --bg-2:#f6f7f9;
+    --blue:#1f5fd0;
+    --blue-2:#1748a0;
+    --orange:#e4551f;
+    --green:#1a7f4b;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--bg);color:var(--ink);
+    font-family:"Noto Sans SC","PingFang SC","Microsoft YaHei",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:15px;line-height:1.7;-webkit-font-smoothing:antialiased;
+  }
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{width:min(1120px,calc(100% - 48px));margin:0 auto}
+  .num{font-variant-numeric:tabular-nums;font-feature-settings:"tnum"}
+
+  header.nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.94);border-bottom:1px solid var(--line);backdrop-filter:saturate(150%) blur(8px)}
+  .nav-in{display:flex;align-items:center;justify-content:space-between;height:58px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{width:26px;height:26px;background:var(--blue);display:grid;place-items:center}
+  .brand-mark svg{width:15px;height:15px}
+  .brand-name{font-weight:700;letter-spacing:.5px;font-size:16px}
+  .brand-ver{font-size:11px;color:var(--ink-3);border:1px solid var(--line);padding:1px 6px;margin-left:2px}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a{font-size:13.5px;color:var(--ink-2);padding:4px 0;border-bottom:2px solid transparent}
+  .nav-links a:hover{color:var(--blue);border-color:var(--blue)}
+  .nav-cta{display:flex;align-items:center;gap:10px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;height:36px;padding:0 16px;font-size:13.5px;font-weight:500;border:1px solid var(--line);background:#fff;color:var(--ink);cursor:pointer;transition:.16s}
+  .btn:hover{border-color:#c9ced6;background:#fafbfc}
+  .btn-primary{background:var(--blue);border-color:var(--blue);color:#fff}
+  .btn-primary:hover{background:var(--blue-2);border-color:var(--blue-2)}
+  .btn-lg{height:44px;padding:0 22px;font-size:14.5px}
+
+  .hero{border-bottom:1px solid var(--line);background:linear-gradient(180deg,#fbfcfd 0%,#ffffff 62%)}
+  .hero-in{display:grid;grid-template-columns:1.02fr .98fr;gap:56px;align-items:center;padding:64px 0 58px}
+  .tagline{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--blue);border:1px solid #d6e2f7;background:#f2f7ff;padding:3px 10px;margin-bottom:20px}
+  .dot{width:6px;height:6px;background:var(--blue);border-radius:50%}
+  h1{font-size:44px;line-height:1.2;font-weight:900;letter-spacing:-.5px}
+  h1 em{font-style:normal;color:var(--blue)}
+  .hero-sub{margin-top:18px;color:var(--ink-2);font-size:15.5px;max-width:31em}
+  .hero-sub b{color:var(--ink);font-weight:700}
+  .hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+  .hero-note{margin-top:14px;font-size:12.5px;color:var(--ink-3)}
+  .hero-shot{border:1px solid var(--line);box-shadow:0 18px 44px -22px rgba(15,23,42,.35);background:#fff}
+  .hero-shot img{width:100%}
+  .hero-shot-cap{border-top:1px solid var(--line-2);padding:8px 12px;font-size:11.5px;color:var(--ink-3);display:flex;justify-content:space-between}
+
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:22px 0 22px 22px;border-right:1px solid var(--line)}
+  .stat:last-child{border-right:0}
+  .stat-n{font-size:26px;font-weight:900;letter-spacing:-.5px}
+  .stat-n small{font-size:13px;font-weight:500;color:var(--ink-3);margin-left:3px}
+  .stat-l{font-size:12.5px;color:var(--ink-3);margin-top:2px}
+
+  section{padding:66px 0}
+  section.alt{background:var(--bg-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;margin-bottom:30px}
+  .sec-kicker{font-size:12px;letter-spacing:2px;color:var(--blue);font-weight:700}
+  h2{font-size:27px;line-height:1.35;font-weight:900;letter-spacing:-.3px;margin-top:6px}
+  .sec-desc{color:var(--ink-2);font-size:14px;max-width:34em}
+
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .grid2{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .cell{background:#fff;padding:24px 22px}
+  .cell h3{font-size:15.5px;font-weight:700;margin-bottom:8px;display:flex;align-items:center;gap:8px}
+  .cell p{font-size:13.5px;color:var(--ink-2)}
+  .ic{width:22px;height:22px;flex:none;color:var(--blue)}
+  .ic svg{width:22px;height:22px}
+
+  .chain{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border:1px solid var(--line);margin-top:22px}
+  .chain-item{padding:18px 20px;border-right:1px solid var(--line);background:#fff}
+  .chain-item:last-child{border-right:0}
+  .chain-k{font-size:11.5px;color:var(--ink-3);letter-spacing:1px}
+  .chain-v{font-size:14px;font-weight:700;margin-top:4px}
+
+  .brands{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+  .bcol{background:#fff;padding:22px 20px 26px}
+  .bcol-head{display:flex;align-items:baseline;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:8px;margin-bottom:12px}
+  .bcol-name{font-size:16px;font-weight:900}
+  .bcol-count{font-size:12px;color:var(--ink-3)}
+  .blist{list-style:none}
+  .blist li{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:13px;color:var(--ink-2);padding:5px 0;border-bottom:1px dashed var(--line-2)}
+  .blist li:last-child{border-bottom:0}
+  .new{font-size:10px;color:#fff;background:var(--orange);padding:0 5px;line-height:15px;flex:none}
+
+  .price{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;margin-top:6px}
+  .plan{border:1px solid var(--line);background:#fff;padding:26px 24px;position:relative}
+  .plan.hot{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+  .plan-badge{position:absolute;top:-1px;right:-1px;background:var(--blue);color:#fff;font-size:11px;padding:2px 9px}
+  .plan-name{font-size:13px;color:var(--ink-3);letter-spacing:1px}
+  .plan-price{display:flex;align-items:flex-end;gap:4px;margin:10px 0 2px}
+  .plan-price b{font-size:38px;font-weight:900;letter-spacing:-1px}
+  .plan-price span{font-size:13px;color:var(--ink-3);padding-bottom:7px}
+  .plan-seat{font-size:12.5px;color:var(--ink-2);border-top:1px solid var(--line-2);padding-top:10px;margin-top:10px}
+
+  .table{width:100%;border-collapse:collapse;background:#fff;border:1px solid var(--line);font-size:13.5px}
+  .table th,.table td{padding:11px 16px;text-align:left;border-bottom:1px solid var(--line-2)}
+  .table thead th{background:#fafbfc;font-size:12.5px;color:var(--ink-3);font-weight:500;letter-spacing:.5px}
+  .table td:first-child{font-weight:500}
+  .table .col-pro{color:var(--blue);font-weight:500}
+  .table tr:last-child td{border-bottom:0}
+  .yes{color:var(--green);font-weight:700}
+  .no{color:#9aa1ab}
+
+  .support{display:grid;grid-template-columns:300px 1fr;gap:30px;align-items:start;margin-top:8px}
+  .qr{border:1px solid var(--line);padding:12px;background:#fff}
+  .qr img{width:100%}
+  .qr-cap{font-size:11.5px;color:var(--ink-3);margin-top:8px;text-align:center}
+  .support-copy h3{font-size:17px;font-weight:900;margin-bottom:10px}
+  .support-copy p{font-size:13.5px;color:var(--ink-2);margin-bottom:10px}
+  .warn{font-size:13px;color:var(--orange);border-left:2px solid var(--orange);padding-left:10px;margin:12px 0}
+  .kv{display:flex;gap:10px;font-size:13.5px;padding:7px 0;border-bottom:1px dashed var(--line-2)}
+  .kv b{min-width:74px;color:var(--ink-3);font-weight:500}
+
+  .faq{border-top:1px solid var(--line)}
+  .faq-item{border-bottom:1px solid var(--line);padding:18px 0}
+  .faq-q{display:flex;justify-content:space-between;gap:16px;font-weight:700;font-size:14.5px;cursor:pointer}
+  .faq-a{font-size:13.5px;color:var(--ink-2);max-height:0;overflow:hidden;transition:max-height .25s ease}
+  .faq-item.open .faq-a{max-height:240px;margin-top:8px}
+  .faq-sign{color:var(--ink-3);font-weight:400}
+
+  footer{border-top:1px solid var(--line);background:#fff;padding:34px 0 46px}
+  .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
+  .foot b{color:var(--ink-2);font-weight:500}
+  .foot-links{display:flex;gap:18px;flex-wrap:wrap}
+
+  .reveal{opacity:1}
+
+  @media (max-width:960px){
+    .hero-in{grid-template-columns:1fr;gap:34px;padding:44px 0}
+    h1{font-size:34px}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(2){border-right:0}
+    .grid3,.grid2,.brands{grid-template-columns:repeat(2,1fr)}
+    .chain{grid-template-columns:repeat(2,1fr)}
+    .chain-item:nth-child(2){border-right:0}
+    .price{grid-template-columns:1fr}
+    .support{grid-template-columns:1fr;gap:20px}
+    .nav-links{display:none}
+    .sec-head{flex-direction:column;align-items:flex-start;gap:10px}
+  }
+  @media (max-width:560px){
+    .grid3,.grid2,.brands{grid-template-columns:1fr}
+    h1{font-size:29px}
+    h2{font-size:22px}
+  }
+
+</style>
+</head>
+<body>
+
+
+<header class="nav">
+  <div class="wrap nav-in">
+    <div class="brand">
+      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"><path d="M4 13l5 5L20 7"/></svg></span>
+      <span class="brand-name">残留清理者</span>
+      <span class="brand-ver">1.4.1.261213</span>
+    </div>
+    <nav class="nav-links">
+      <a href="#why">它留下什么</a>
+      <a href="#ability">能力</a>
+      <a href="#brands">覆盖清单</a>
+      <a href="#pro">Pro 与支持</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn" href="#pro">Pro 版</a>
+      <a class="btn btn-primary" href="https://github.com/a13zhy/ResidualCleaner/releases/latest">下载</a>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap hero-in">
+    <div>
+      <span class="tagline"><span class="dot"></span><span>360 / 2345 / 腾讯 / 金山 · 四系残留专治</span></span>
+      <h1>卸载结束的地方，<br />才是<em>清理</em>开始的地方</h1>
+      <p class="hero-sub">国产全家桶删了主程序，还会留下目录、服务、计划任务和写回程序。<b>残留清理者</b>按品牌成组清理，删除前先进隔离区，保留 7 天、随时还原。</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary btn-lg" href="https://github.com/a13zhy/ResidualCleaner/releases/latest">
+          <span>下载安装包</span><span style="opacity:.7;font-size:12px">≈12 MB</span>
+        </a>
+        <a class="btn btn-lg" href="https://github.com/a13zhy/ResidualCleaner/releases/latest"><span>免安装便携版</span></a>
+      </div>
+      <p class="hero-note">Windows 10 / 11 x64 · 需 .NET 8 桌面运行时 · 开源部分源码，闭源账号与云接口</p>
+    </div>
+    <div class="hero-shot">
+      <img src="pro-ui.png" alt="残留清理者 Pro 与支持页" />
+      <div class="hero-shot-cap"><span>Pro 与支持 · 权益对照单</span><span class="num">v1.4.1</span></div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <div class="stats">
+    <div class="stat"><div class="stat-n num">4<small>大品牌</small></div><div class="stat-l">360 · 2345 · 腾讯 · 金山</div></div>
+    <div class="stat"><div class="stat-n num">53<small>款应用</small></div><div class="stat-l">内置 53 · 规则库 v8</div></div>
+    <div class="stat"><div class="stat-n num">29<small>组在线签名</small></div><div class="stat-l">规则库 v8 · 可在客户端更新</div></div>
+    <div class="stat"><div class="stat-n num">7<small>天</small></div><div class="stat-l">隔离区保留，免费版同样有</div></div>
+  </div>
+</div>
+
+<section id="why">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">WHY</div>
+        <h2>你要的不是「帮我删掉」，<br />而是「它到底留下了什么」</h2>
+      </div>
+      <p class="sec-desc">卸载前后各拍一次快照，把文件、注册表、服务、计划任务四张表并排摆出来，差异一目了然，能导出 CSV 或 HTML。</p>
+    </div>
+    <div class="grid3">
+      <div class="cell reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h7l2 2h9v10H3z"/></svg></span><span>文件与目录</span></h3>
+        <p>安装目录、ProgramData 共用目录、用户缓存、空壳子目录，按体积排序。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="8" height="8"/><rect x="13" y="13" width="8" height="8"/><path d="M11 7h6v6"/></svg></span><span>注册表</span></h3>
+        <p>Uninstall 项、Run 自启、右键菜单、文件关联，逐条列出键路径。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg></span><span>服务与驱动</span></h3>
+        <p>常驻服务、内核驱动、守护进程，卸载残留最容易藏在这里。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><span>计划任务</span></h3>
+        <p>定时更新、定时弹窗、定时装东西的任务，全部标出。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 7h16M4 12h16M4 17h10"/></svg></span><span>差异报告</span></h3>
+        <p>前后两次快照对比，只看「多了什么、少了什么」，一键导出留档。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 3l8 4v6c0 5-3.5 7.5-8 8-4.5-.5-8-3-8-8V7z"/></svg></span><span>24 小时防写回</span></h3>
+        <p>删完 24 小时内盯着关键路径与计划任务，一旦被写回来立刻提示。</p>
+      </div>
+    </div>
+    <div class="chain">
+      <div class="chain-item"><div class="chain-k">步骤 01</div><div class="chain-v">扫描并列出清单</div></div>
+      <div class="chain-item"><div class="chain-k">步骤 02</div><div class="chain-v">勾选后进隔离区</div></div>
+      <div class="chain-item"><div class="chain-k">步骤 03</div><div class="chain-v">执行清理并留痕</div></div>
+      <div class="chain-item"><div class="chain-k">步骤 04</div><div class="chain-v">7 天内一键还原</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt" id="ability">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">ABILITY</div>
+        <h2>六件事，做成能天天用的工具</h2>
+      </div>
+      <p class="sec-desc">不是一次性脚本。规则每周更新，删错了能还原，装机店还能批量跑。</p>
+    </div>
+    <div class="grid2">
+      <div class="cell reveal">
+        <h3><span>隔离备份 · 7 天一键还原</span></h3>
+        <p>删除前先把文件打包进隔离区，保留 7 天。误删了，选中条目点还原就回去。这条免费版也给，不用买 Pro。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span>快照对比报告</span></h3>
+        <p>卸载前后四张表对比，导出 CSV 给同事、导出 HTML 存档。Pro 版可直接从报告里跳回对应条目。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span>防重新出现</span></h3>
+        <p>国产软件的通病：删了又被装回来。24 小时内监控关键路径、服务与计划任务，命中就弹提示。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span>批量与机房模式</span></h3>
+        <p>按品牌分组一键清理，支持 <span class="num" style="font-family:ui-monospace,Consolas,monospace;background:#f3f4f6;padding:1px 5px">--silent --groups=360,tn</span> 静默参数，跑完输出汇总报告。装机店插 U 盘就能一台台过。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span>规则库在线更新</span></h3>
+        <p>特征放 GitHub raw，客户端自动拉取。你什么都不用做，每周都多认几款新品；Pro 抢先拿内测特征。</p>
+      </div>
+      <div class="cell reveal">
+        <h3><span>授权与台数校验</span></h3>
+        <p>激活码联网校验，按套餐卡台数：个人版 3 台、批量版 10 台，超了直接拒绝，离线不可用。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="brands">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">COVERAGE</div>
+        <h2>四系 53 款，2345 这套「下载王」也没放过</h2>
+      </div>
+      <p class="sec-desc">产品清单来自规则库 v8，客户端每周自动同步。标「新」的是本次新增，认不出来的新品继续提，加进规则库就行。</p>
+    </div>
+    <div class="brands">
+      <div class="bcol">
+        <div class="bcol-head"><span class="bcol-name">360 系</span><span class="bcol-count num">22 款</span></div>
+        <ul class="blist">
+          <li><span>安全卫士 / 极速版 / 杀毒</span></li>
+          <li><span>安全浏览器 / 极速版 / AI 浏览器</span></li>
+          <li><span>压缩 / 驱动大师 / 软件管家</span></li>
+          <li><span>安全云盘 / 游戏大厅 / 手机助手</span></li>
+          <li><span>影视大全 / 壁纸 / 桌面整理</span></li>
+          <li><span>快剪辑 / 随身 WiFi / 抢票王</span></li>
+          <li><span>儿童卫士 / AI 办公 / 小鸟壁纸</span></li>
+        </ul>
+      </div>
+      <div class="bcol">
+        <div class="bcol-head"><span class="bcol-name">2345 系</span><span class="bcol-count num">13 款</span></div>
+        <ul class="blist">
+          <li><span>安全卫士</span></li>
+          <li><span>加速浏览器 / 极速浏览器</span></li>
+          <li><span>好压压缩</span></li>
+          <li><span>看图王 / 王牌输入法</span></li>
+          <li><span>软件管家 / 游戏大厅</span></li>
+          <li><span>影视大全</span><span class="new">新</span></li>
+          <li><span>天气王</span><span class="new">新</span></li>
+          <li><span>小说</span><span class="new">新</span></li>
+          <li><span>壁纸</span><span class="new">新</span></li>
+          <li><span>装机大师</span><span class="new">新</span></li>
+        </ul>
+      </div>
+      <div class="bcol">
+        <div class="bcol-head"><span class="bcol-name">腾讯系</span><span class="bcol-count num">12 款</span></div>
+        <ul class="blist">
+          <li><span>QQ / TIM</span></li>
+          <li><span>微信</span></li>
+          <li><span>QQ 浏览器 / QQ 音乐</span></li>
+          <li><span>腾讯视频 / 腾讯会议</span></li>
+          <li><span>腾讯电脑管家</span></li>
+          <li><span>微信输入法</span><span class="new">新</span></li>
+          <li><span>腾讯微云</span><span class="new">新</span></li>
+          <li><span>QQ 影音</span><span class="new">新</span></li>
+          <li><span>QQ 拼音输入法</span><span class="new">新</span></li>
+        </ul>
+      </div>
+      <div class="bcol">
+        <div class="bcol-head"><span class="bcol-name">金山系</span><span class="bcol-count num">6 款</span></div>
+        <ul class="blist">
+          <li><span>WPS Office</span></li>
+          <li><span>金山毒霸</span></li>
+          <li><span>猎豹浏览器</span></li>
+          <li><span>金山打字通</span></li>
+          <li><span>驱动精灵</span><span class="new">新</span></li>
+          <li><span>金山词霸</span><span class="new">新</span></li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-size:12.5px;color:var(--ink-3);margin-top:12px">1.4.1 安装包已内置全部 53 款；规则库 v8 继续每周同步，以后补新品不用等客户端发版。</p>
+  </div>
+</section>
+
+<section class="alt" id="pro">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">PRO</div>
+        <h2>价格写在明面上，权益一条条对</h2>
+      </div>
+      <p class="sec-desc">就两档买断，不玩订阅陷阱；激活需联网校验，未联网不可用。</p>
+    </div>
+    <div class="price">
+      <div class="plan hot">
+        <span class="plan-badge">买断</span>
+        <div class="plan-name">个人版</div>
+        <div class="plan-price"><b>¥9.9</b><span>买断 · 1 人 3 台</span></div>
+        <div class="plan-seat">自己家三台机器随便装，换机解绑</div>
+      </div>
+      <div class="plan">
+        <div class="plan-name">机房 · 装机店 · 企业</div>
+        <div class="plan-price"><b>¥19.9</b><span>10 台</span></div>
+        <div class="plan-seat">按台数校验，可配配置文件无人值守</div>
+      </div>
+    </div>
+    <div style="margin-top:22px">
+      <table class="table">
+        <thead>
+          <tr><th style="width:42%">能力</th><th style="width:22%">免费版</th><th>Pro 版</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>360 / 2345 / 腾讯 / 金山 四系清理</td><td class="no">基础项</td><td class="col-pro">全量清扫</td></tr>
+          <tr><td>隔离备份 · 7 天一键还原</td><td class="yes">✓</td><td class="col-pro">✓</td></tr>
+          <tr><td>卸载前后四张快照对比</td><td class="no">查看</td><td class="col-pro">CSV / HTML 导出</td></tr>
+          <tr><td>卸载后 24h 防写回监控</td><td class="no">提示</td><td class="col-pro">自动拦截 + 留痕</td></tr>
+          <tr><td>机房 / 装机批量（配置·静默·汇总）</td><td class="no">—</td><td class="col-pro">✓</td></tr>
+          <tr><td>规则库在线更新</td><td class="no">每周</td><td class="col-pro">抢先 + 内测特征</td></tr>
+          <tr><td>授权台数</td><td class="no">本机</td><td class="col-pro">3 台 / 10 台</td></tr>
+        </tbody>
+      </table>
+      <p style="font-size:12.5px;color:var(--ink-3);margin-top:10px">隔离备份不是 Pro 专属：免费版照样给。删错了能还原，才敢让你放心点下去。</p>
+    </div>
+
+    <div class="support" style="margin-top:34px">
+      <div>
+        <div class="qr">
+          <img src="pro-poster.png" alt="Pro 权益单与打赏码" />
+        </div>
+        <div class="qr-cap">权益单海报 · 可保存转发</div>
+      </div>
+      <div class="support-copy">
+        <h3>打赏与支持</h3>
+        <p>扫码即可打赏（微信支付），备注昵称可在评价专区显示贡献者勋章。也可以加微信直接聊购买与技术支持。</p>
+        <div class="kv"><b>微信</b><span class="num">15349221839</span></div>
+        <div class="kv"><b>技术帮助</b><span>同一个号，报错截图 + 版本号发过来</span></div>
+        <div class="warn">未成年人不提倡大额打赏，几块钱的心意就够了。</div>
+        <p>所有打赏全部用于深耕卸载引擎、扩充特征库与云服务运维，不用于个人生活开支。</p>
+        <p>也可以用《三角洲行动》官方赠礼系统，给干员 ID「关子肥」送点小礼物，同样算支持。</p>
+        <p style="color:var(--ink-3);font-size:12.5px">留言、反馈、打赏或帮忙传播，都会记一次「一级贡献者」，发言时名字自带金色发光；Pro 用户发言自带钻石特效与 PRO 标识。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">FAQ</div>
+        <h2>几个免不了会被问的问题</h2>
+      </div>
+    </div>
+    <div class="faq">
+      <div class="faq-item">
+        <div class="faq-q"><span>会不会误删我自己的文件？</span><span class="faq-sign">+</span></div>
+        <div class="faq-a">所有删除都先列清单让你勾，默认只勾空目录；删除前整包进隔离区，7 天内可还原。产品名匹配按规则走，不会拿「360」三个字去横扫全盘。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>为什么装完要 .NET 8？</span><span class="faq-sign">+</span></div>
+        <div class="faq-a">界面用 Avalonia 12，运行时独立发布体积太大，所以做成了框架依赖包，12 MB 左右；没有运行时会提示你去装一次。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>能清聊天记录吗？</span><span class="faq-sign">+</span></div>
+        <div class="faq-a">能识别到微信、QQ 的数据目录，但默认不勾。清聊天记录属于用户数据，需要你自己明确勾选才会动。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>装机能批量用吗？</span><span class="faq-sign">+</span></div>
+        <div class="faq-a">可以。在一台机器上调好清理项并存成配置文件，U 盘带过去，命令行加 <span class="num">--silent</span> 就能无人值守跑完，最后生成汇总报告。</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q"><span>源码公开吗？</span><span class="faq-sign">+</span></div>
+        <div class="faq-a">清理引擎、规则库、CLI 公开在 GitHub；账号、评价、管理员、授权与云接口不公开，只发打包好的程序。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot">
+    <div>
+      <b>残留清理者 1.4.1.261213</b> · 2026-12-13 正式发布<br />
+      微信 15349221839 · 评价专区与 Pro 权益在客户端内查看
+    </div>
+    <div class="foot-links">
+      <a href="https://github.com/a13zhy/ResidualCleaner/releases/latest">下载</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner">GitHub</a>
+      <a href="https://github.com/a13zhy/ResidualCleaner/blob/main/RELEASE_NOTES.md">更新日志</a>
+      <a href="#pro">打赏与支持</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const items = document.querySelectorAll('.faq-item');
+  items.forEach(function (item) {
+    const q = item.querySelector('.faq-q');
+    q.addEventListener('click', function () {
+      const open = item.classList.contains('open');
+      items.forEach(function (i) {
+        i.classList.remove('open');
+        const s = i.querySelector('.faq-sign');
+        if (s) s.textContent = '+';
+      });
+      if (!open) {
+        item.classList.add('open');
+        const s = item.querySelector('.faq-sign');
+        if (s) s.textContent = '−';
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
+
+
+
