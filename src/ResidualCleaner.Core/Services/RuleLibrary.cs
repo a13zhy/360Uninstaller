@@ -21,6 +21,8 @@ public static class RuleLibrary
 
     public static int ExtraCount { get; private set; }
 
+    public static int AddedApps { get; private set; }
+
     public sealed class RulePack
     {
         public int Version { get; set; }
@@ -31,6 +33,10 @@ public static class RuleLibrary
     public sealed class AppRule
     {
         public string Key { get; set; } = "";
+        public string Name { get; set; } = "";
+        public string Desc { get; set; } = "";
+        public string Brand { get; set; } = "";
+        public string Category { get; set; } = "";
         public List<string> Keywords { get; set; } = new();
         public List<string> Dirs { get; set; } = new();
         public List<string> Regs { get; set; } = new();
@@ -81,12 +87,27 @@ public static class RuleLibrary
     public static void Apply(List<AppDefinition> apps)
     {
         ExtraCount = 0;
+        AddedApps = 0;
         if (_pack.Apps.Count == 0) return;
 
         foreach (var rule in _pack.Apps)
         {
+            if (string.IsNullOrWhiteSpace(rule.Key)) continue;
             var target = apps.FirstOrDefault(a => string.Equals(a.Key, rule.Key, StringComparison.OrdinalIgnoreCase));
-            if (target == null) continue;
+            if (target == null)
+            {
+                if (string.IsNullOrWhiteSpace(rule.Name)) continue;
+                target = new AppDefinition
+                {
+                    Key = rule.Key,
+                    Name = rule.Name,
+                    Desc = rule.Desc,
+                    Brand = string.IsNullOrWhiteSpace(rule.Brand) ? InferBrand(rule.Key) : rule.Brand,
+                    Category = string.IsNullOrWhiteSpace(rule.Category) ? "tool" : rule.Category,
+                };
+                apps.Add(target);
+                AddedApps++;
+            }
             ExtraCount += Merge(target.Keywords, rule.Keywords);
             ExtraCount += Merge(target.Dirs, rule.Dirs.Select(AppPaths.Expand));
             ExtraCount += Merge(target.Regs, rule.Regs);
@@ -95,6 +116,15 @@ public static class RuleLibrary
             ExtraCount += Merge(target.Services, rule.Services);
             ExtraCount += Merge(target.Shortcuts, rule.Shortcuts);
         }
+    }
+
+    private static string InferBrand(string key)
+    {
+        var k = (key ?? "").ToLowerInvariant();
+        if (k.StartsWith("2345") || k.StartsWith("haozip")) return "2345";
+        if (k.StartsWith("tencent") || k.StartsWith("qq") || k.StartsWith("wechat") || k.StartsWith("wetype")) return "tn";
+        if (k.StartsWith("kingsoft") || k.StartsWith("wps") || k.StartsWith("kav") || k.StartsWith("liebao")) return "ks";
+        return "360";
     }
 
     private static int Merge(List<string> target, IEnumerable<string> extra)
@@ -110,5 +140,3 @@ public static class RuleLibrary
         return added;
     }
 }
-
-
