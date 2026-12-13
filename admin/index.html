@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>残留清理者 · 运营后台</title>
+<style>
+:root{--bg:#0f1622;--card:#161f2e;--line:#243146;--txt:#e8eef8;--sub:#93a3b8;--acc:#2b7cf6;--ok:#1f9d55;--warn:#d9822b;--bad:#d84a4a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--txt);font:14px/1.6 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+header{display:flex;align-items:center;gap:12px;padding:14px 20px;border-bottom:1px solid var(--line);background:#0c1320;position:sticky;top:0;z-index:9}
+header h1{font-size:16px;margin:0;font-weight:700}
+header .tag{font-size:11px;color:var(--sub);border:1px solid var(--line);border-radius:6px;padding:1px 7px}
+main{display:grid;grid-template-columns:180px 1fr;min-height:calc(100vh - 58px)}
+nav{border-right:1px solid var(--line);padding:12px 8px;display:flex;flex-direction:column;gap:4px;background:#0c1320}
+nav button{all:unset;cursor:pointer;padding:9px 12px;border-radius:8px;color:var(--sub);font-size:13px}
+nav button.on{background:#1b2740;color:#fff;font-weight:600}
+nav button:hover{color:#fff}
+section{padding:20px 24px;max-width:1080px}
+section[hidden]{display:none}
+h2{font-size:15px;margin:0 0 12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:12px;color:var(--sub);margin:8px 0 4px}
+input,textarea,select{width:100%;background:#0e1624;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:8px 10px;font:inherit;font-size:13px}
+textarea{min-height:110px;font-family:Consolas,monospace;font-size:12px}
+button.btn{background:var(--acc);color:#fff;border:0;border-radius:8px;padding:8px 14px;font-size:13px;cursor:pointer}
+button.btn.ghost{background:#1b2740;color:#dbe6f7}
+button.btn.warn{background:var(--warn)}
+button.btn.bad{background:var(--bad)}
+button.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.row>div{flex:1;min-width:150px}
+.hint{font-size:12px;color:var(--sub)}
+.list{display:flex;flex-direction:column;gap:8px;max-height:460px;overflow:auto}
+.item{border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#121b28}
+.item .top{display:flex;gap:8px;align-items:center;font-size:12px;color:var(--sub)}
+.item .txt{margin:6px 0;white-space:pre-wrap;word-break:break-all}
+.pill{font-size:11px;border-radius:999px;padding:1px 8px;background:#1b2740;color:#bcd0ea}
+.pill.pro{background:#2b3a63;color:#bcd0ff}
+.pill.bad{background:#3a1f26;color:#ffb3b3}
+.pill.ok{background:#15321f;color:#9fe0b5}
+.toast{position:fixed;right:18px;bottom:18px;background:#132033;border:1px solid var(--line);color:#dfe9f8;padding:10px 14px;border-radius:10px;font-size:13px;opacity:0;transform:translateY(8px);transition:.2s}
+.toast.show{opacity:1;transform:none}
+code{font-family:Consolas,monospace;background:#0e1624;border:1px solid var(--line);border-radius:4px;padding:0 4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>残留清理者 · 运营后台</h1>
+  <span class="tag">1.4.3</span>
+  <span class="tag" id="connState">未连接</span>
+</header>
+<main>
+  <nav>
+    <button data-tab="conn" class="on">连接设置</button>
+    <button data-tab="home">主页配置</button>
+    <button data-tab="reviews">评价与反馈</button>
+    <button data-tab="ban">封禁与解封</button>
+    <button data-tab="reward">发奖励 / 邮件</button>
+    <button data-tab="trial">体验卡</button>
+    <button data-tab="keys">激活码</button>
+  </nav>
+  <div>
+    <section id="tab-conn">
+      <h2>连接设置</h2>
+      <div class="card">
+        <p class="hint">Token 只存在这台电脑的浏览器里（localStorage），不会上传到任何服务器。建议用 NocoDB 生成一个仅授权本 base 的 token。</p>
+        <label>NocoDB Token</label>
+        <input id="token" placeholder="nc_pat_...">
+        <label>Base ID</label>
+        <input id="base" placeholder="pa847jumzeuvibc">
+        <div class="row" style="margin-top:12px">
+          <div><button class="btn" id="saveConn">保存并测试</button></div>
+          <div><button class="btn ghost" id="clearConn">清除</button></div>
+        </div>
+        <p class="hint" id="connMsg"></p>
+      </div>
+      <div class="card">
+        <h2>表 ID 对照</h2>
+        <p class="hint">用户 <code>me73dsi4vhmpdek</code> · 激活码 <code>mvvokr9yetlv9xe</code> · 反馈 <code>mqqzp4kgr3m1srz</code> · 邮箱 <code>mijstzc1lr6kjky</code> · 封禁 <code>mi1cnrf84vzf1bs</code> · 体验卡 <code>mq4xdlk9ya8b39y</code> · 主页 <code>mwj68y6ymj7vm7m</code></p>
+      </div>
+    </section>
+
+    <section id="tab-home" hidden>
+      <h2>主页配置</h2>
+      <div class="card">
+        <p class="hint">改完点保存，客户端下次启动就生效。公告字段：title/body/level/closable/enabled；轮播是数组，元素含 title/sub/img/link；卡片是数组，元素含 key/title/sub/brand/badge。</p>
+        <label>公告（announcement）</label>
+        <textarea id="homeAnnouncement"></textarea>
+        <label>轮播（carousel）</label>
+        <textarea id="homeCarousel"></textarea>
+        <label>快捷卡片（home_cards）</label>
+        <textarea id="homeCards"></textarea>
+        <div class="row" style="margin-top:12px">
+          <div><button class="btn" id="homeSave">保存全部</button></div>
+          <div><button class="btn ghost" id="homeReload">重新读取</button></div>
+          <div><button class="btn ghost" id="homeFormat">格式化 JSON</button></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="tab-reviews" hidden>
+      <h2>评价与反馈</h2>
+      <div class="card">
+        <div class="row">
+          <div><label>刷新条数</label><input id="revLimit" value="40"></div>
+          <div><button class="btn" id="revLoad">读取最新</button></div>
+        </div>
+        <p class="hint">删除会同时删掉该楼的回复；回复会写进帖子并把消息投到对方邮箱。</p>
+        <div class="list" id="revList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section id="tab-ban" hidden>
+      <h2>封禁与解封</h2>
+      <div class="card">
+        <div class="row">
+          <div><label>用户名</label><input id="banUser" placeholder="要处理的账号"></div>
+          <div><label>原因</label><input id="banReason" placeholder="发言违规 / 刷屏"></div>
+          <div><label>解封时间</label><input id="banUntil" placeholder="2026-01-01 12:00"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><button class="btn bad" id="banDo">封禁</button></div>
+          <div><button class="btn" id="banLift">解封</button></div>
+          <div><button class="btn ghost" id="banLoad">刷新列表</button></div>
+        </div>
+        <p class="hint">客户端登录时会读这张表：状态为「封禁」且未到期就拒绝登录并显示解封时间；到期自动改成「已解除」。</p>
+        <div class="list" id="banList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section id="tab-reward" hidden>
+      <h2>发奖励 / 邮件</h2>
+      <div class="card">
+        <div class="row">
+          <div><label>用户名（* 表示全体广播）</label><input id="rwUser" placeholder="用户名"></div>
+          <div><label>奖励功能</label>
+            <select id="rwFeature">
+              <option value="deep_scan">全盘深度扫描</option>
+              <option value="report">卸载前后对比报告</option>
+              <option value="revival">24 小时防写回</option>
+              <option value="batch">机房批量模式</option>
+              <option value="pro">Pro 全功能一次</option>
+            </select>
+          </div>
+        </div>
+        <div class="row">
+          <div><label>标题</label><input id="rwTitle" placeholder="给你一张体验卡"></div>
+          <div><label>正文</label><input id="rwBody" placeholder="可留空，会自动生成说明"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><button class="btn" id="rwSend">生成体验卡并发送</button></div>
+          <div><button class="btn ghost" id="rwPlain">只发通知（不带奖励）</button></div>
+        </div>
+        <p class="hint">奖励会写进「邮箱」表，用户在客户端「邮箱」里点领取即到账，不需要激活码。</p>
+      </div>
+    </section>
+
+    <section id="tab-trial" hidden>
+      <h2>体验卡</h2>
+      <div class="card">
+        <div class="row">
+          <div><label>功能</label>
+            <select id="trFeature">
+              <option value="deep_scan">deep_scan</option>
+              <option value="report">report</option>
+              <option value="revival">revival</option>
+              <option value="batch">batch</option>
+              <option value="pro">pro</option>
+            </select>
+          </div>
+          <div><label>数量</label><input id="trCount" value="10"></div>
+          <div><label>每张次数</label><input id="trUses" value="1"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><button class="btn" id="trGen">批量生成</button></div>
+          <div><button class="btn ghost" id="trLoad">刷新列表</button></div>
+          <div><button class="btn ghost" id="trCopy">复制未用卡号</button></div>
+        </div>
+        <textarea id="trOut" style="margin-top:12px;min-height:90px" placeholder="生成的卡号会显示在这里"></textarea>
+        <div class="list" id="trList" style="margin-top:12px"></div>
+      </div>
+    </section>
+
+    <section id="tab-keys" hidden>
+      <h2>激活码</h2>
+      <div class="card">
+        <div class="row">
+          <div><label>套餐</label>
+            <select id="keyPlan">
+              <option value="personal">personal（3 台）</option>
+              <option value="team">team（10 台）</option>
+            </select>
+          </div>
+          <div><label>模式</label>
+            <select id="keyMode">
+              <option value="多次">多次（按台数，可重复激活未占用的机器）</option>
+              <option value="单次">单次（激活一次即绑定该账号并失效）</option>
+            </select>
+          </div>
+          <div><label>数量</label><input id="keyCount" value="5"></div>
+        </div>
+        <div class="row" style="margin-top:12px">
+          <div><button class="btn" id="keyGen">生成</button></div>
+          <div><button class="btn ghost" id="keyLoad">刷新列表</button></div>
+        </div>
+        <textarea id="keyOut" style="margin-top:12px;min-height:90px" placeholder="生成的激活码"></textarea>
+        <div class="list" id="keyList" style="margin-top:12px"></div>
+      </div>
+    </section>
+  </div>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const TABLES={users:'me73dsi4vhmpdek',licenses:'mvvokr9yetlv9xe',feedback:'mqqzp4kgr3m1srz',mail:'mijstzc1lr6kjky',ban:'mi1cnrf84vzf1bs',trial:'mq4xdlk9ya8b39y',home:'mwj68y6ymj7vm7m'};
+const API='https://app.nocodb.com/api/v2/tables/';
+let token=localStorage.getItem('rc_token')||'nc_pat_swsBDIJ7kin88bLGUx5jBIQYqHX1dk9dyUTVzB0I';
+let base=localStorage.getItem('rc_base')||'pa847jumzeuvibc';
+const $=s=>document.querySelector(s);
+function toast(msg){const t=$('#toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2200);}
+async function api(table,opt={}){
+  const url=API+TABLES[table]+(opt.query||'');
+  const res=await fetch(url,{method:opt.method||'GET',headers:{'xc-token':token,'Content-Type':'application/json'},body:opt.body?JSON.stringify(opt.body):undefined});
+  const text=await res.text();
+  if(!res.ok)throw new Error(res.status+' '+text.slice(0,160));
+  return text?JSON.parse(text):{};
+}
+function q(params){return '?'+Object.entries(params).map(([k,v])=>k+'='+encodeURIComponent(v)).join('&');}
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.remove('on'));
+  b.classList.add('on');
+  document.querySelectorAll('section').forEach(s=>s.hidden=true);
+  $('#tab-'+b.dataset.tab).hidden=false;
+  const map={home:loadHome,reviews:loadReviews,ban:loadBans,trial:loadTrials,keys:loadKeys};
+  if(map[b.dataset.tab])map[b.dataset.tab]();
+});
+$('#token').value=token;$('#base').value=base;
+$('#saveConn').onclick=async()=>{
+  token=$('#token').value.trim();base=$('#base').value.trim();
+  localStorage.setItem('rc_token',token);localStorage.setItem('rc_base',base);
+  try{const r=await api('home',{query:q({limit:1})});$('#connState').textContent='已连接';$('#connMsg').textContent='连接正常，主页表可读。';toast('连接成功');}
+  catch(e){$('#connState').textContent='连接失败';$('#connMsg').textContent='失败：'+e.message;toast('连接失败');}
+};
+$('#clearConn').onclick=()=>{localStorage.removeItem('rc_token');localStorage.removeItem('rc_base');location.reload();};
+
+async function loadHome(){
+  const r=await api('home',{query:q({limit:50})});
+  const pick=k=>r.list.find(x=>x['键']===k);
+  const fmt=v=>{try{return JSON.stringify(JSON.parse(v),null,2)}catch{return v||''}};
+  const a=pick('announcement'),c=pick('carousel'),d=pick('home_cards');
+  window._homeId={announcement:a&&a.Id,carousel:c&&c.Id,cards:d&&d.Id};
+  $('#homeAnnouncement').value=fmt(a&&a['值']);
+  $('#homeCarousel').value=fmt(c&&c['值']);
+  $('#homeCards').value=fmt(d&&d['值']);
+}
+function parseOrThrow(v,name){try{return JSON.parse(v)}catch(e){throw new Error(name+' 不是合法 JSON')}}
+$('#homeFormat').onclick=()=>{
+  try{['#homeAnnouncement','#homeCarousel','#homeCards'].forEach(s=>{const el=$(s);el.value=JSON.stringify(JSON.parse(el.value),null,2)});toast('已格式化');}
+  catch(e){toast('JSON 有误：'+e.message)}
+};
+$('#homeReload').onclick=()=>loadHome().then(()=>toast('已重新读取')).catch(e=>toast(e.message));
+$('#homeSave').onclick=async()=>{
+  try{
+    const ann=parseOrThrow($('#homeAnnouncement').value,'公告');
+    const car=parseOrThrow($('#homeCarousel').value,'轮播');
+    const cards=parseOrThrow($('#homeCards').value,'卡片');
+    const rows=[];
+    const ids=window._homeId||{};
+    if(ids.announcement)rows.push({Id:ids.announcement,'值':JSON.stringify(ann)});
+    else rows.push({'键':'announcement','值':JSON.stringify(ann),'排序':1,'启用':'是'});
+    if(ids.carousel)rows.push({Id:ids.carousel,'值':JSON.stringify(car)});
+    else rows.push({'键':'carousel','值':JSON.stringify(car),'排序':2,'启用':'是'});
+    if(ids.cards)rows.push({Id:ids.cards,'值':JSON.stringify(cards)});
+    else rows.push({'键':'home_cards','值':JSON.stringify(cards),'排序':3,'启用':'是'});
+    const needCreate=rows.some(r=>!r.Id);
+    if(needCreate){for(const r of rows.filter(x=>!x.Id))await api('home',{method:'POST',body:[r]});}
+    const patches=rows.filter(r=>r.Id);
+    if(patches.length)await api('home',{method:'PATCH',body:patches});
+    toast('已保存，客户端下次启动生效');
+    await loadHome();
+  }catch(e){toast('保存失败：'+e.message)}
+};
+
+async function loadReviews(){
+  const limit=parseInt($('#revLimit').value||'40',10);
+  const r=await api('feedback',{query:q({limit,sort:'-Id'})});
+  const list=$('#revList');list.innerHTML='';
+  r.list.forEach(row=>{
+    const el=document.createElement('div');el.className='item';
+    const badge=(row['徽章']||'').includes('pro')?'<span class="pill pro">PRO</span>':'';
+    const parent=row['父Id']?'<span class="pill">回复 #'+row['父Id']+'</span>':'';
+    el.innerHTML=`<div class="top"><b style="color:#e8eef8">${row['用户']||'匿名'}</b>${badge}${parent}
+      <span class="pill">${row['评价类型']||row['结果']||''}</span>
+      <span style="margin-left:auto">#${row.Id} · ${(row.CreatedAt||'').slice(0,16)}</span></div>
+      <div class="txt">${(row['评价']||'').replace(/</g,'&lt;')}</div>
+      ${row['图片']?`<div class="hint">附图：${row['图片'].length} 字符（base64）</div>`:''}
+      ${row['日志']?`<div class="hint">日志：${row['日志'].length} 字符</div>`:''}
+      <div class="row" style="margin-top:8px">
+        <div style="flex:2"><input placeholder="回复内容" data-reply="${row.Id}"></div>
+        <div style="flex:1"><button class="btn" data-send="${row.Id}" data-user="${row['用户']||''}">回复并通知</button></div>
+        <div style="flex:0"><button class="btn bad" data-del="${row.Id}">删除</button></div>
+      </div>`;
+    list.appendChild(el);
+  });
+  list.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{
+    if(!confirm('确认删除这条内容？'))return;
+    try{await api('feedback',{method:'DELETE',body:[{Id:parseInt(b.dataset.del,10)}]});toast('已删除');loadReviews();}
+    catch(e){toast('删除失败：'+e.message)}
+  });
+  list.querySelectorAll('[data-send]').forEach(b=>b.onclick=async()=>{
+    const id=b.dataset.send;const text=list.querySelector(`[data-reply="${id}"]`).value.trim();
+    if(!text){toast('先写回复');return}
+    try{
+      await api('feedback',{method:'PATCH',body:[{Id:parseInt(id,10),'开发者回复':text,'角色':'开发者'}]});
+      const user=b.dataset.user;
+      if(user)await api('mail',{method:'POST',body:[{'用户':user,'类型':'回复','标题':'开发者回复了你的反馈','正文':text,'奖励':'','领取':'','已读':'','发送人':'开发者','链接':''}]});
+      toast('回复已发布');loadReviews();
+    }catch(e){toast('回复失败：'+e.message)}
+  });
+}
+
+async function loadBans(){
+  const r=await api('ban',{query:q({limit:100,sort:'-Id'})});
+  const list=$('#banList');list.innerHTML='';
+  r.list.forEach(row=>{
+    const el=document.createElement('div');el.className='item';
+    const st=row['状态']||'';
+    el.innerHTML=`<div class="top"><b style="color:#e8eef8">${row['用户']||''}</b>
+      <span class="pill ${st==='封禁'?'bad':'ok'}">${st}</span>
+      <span style="margin-left:auto">解封 ${row['解封时间']||'—'} · 处理人 ${row['处理人']||''}</span></div>
+      <div class="txt">${(row['原因']||'').replace(/</g,'&lt;')}</div>
+      <div class="row" style="margin-top:8px"><div><button class="btn ghost" data-lift="${row.Id}">标记已解除</button></div></div>`;
+    list.appendChild(el);
+  });
+  list.querySelectorAll('[data-lift]').forEach(b=>b.onclick=async()=>{
+    try{await api('ban',{method:'PATCH',body:[{Id:parseInt(b.dataset.lift,10),'状态':'已解除'}]});toast('已解除');loadBans();}
+    catch(e){toast(e.message)}
+  });
+}
+$('#banLoad').onclick=()=>loadBans().catch(e=>toast(e.message));
+$('#banDo').onclick=async()=>{
+  const user=$('#banUser').value.trim();if(!user){toast('填用户名');return}
+  try{
+    await api('ban',{method:'POST',body:[{'用户':user,'原因':$('#banReason').value.trim(),'解封时间':$('#banUntil').value.trim(),'状态':'封禁','处理人':'管理员'}]});
+    await api('mail',{method:'POST',body:[{'用户':user,'类型':'系统','标题':'账号已被封禁','正文':'原因：'+$('#banReason').value.trim()+'\n解封时间：'+$('#banUntil').value.trim(),'奖励':'','领取':'','已读':'','发送人':'管理员','链接':''}]});
+    toast('已封禁并写入邮箱');
+    loadBans();
+  }catch(e){toast('失败：'+e.message)}
+};
+$('#banLift').onclick=async()=>{
+  const user=$('#banUser').value.trim();if(!user){toast('填用户名');return}
+  try{
+    const r=await api('ban',{query:q({limit:100,where:'(用户,eq,'+user+')'})});
+    const rows=r.list.filter(x=>x['状态']==='封禁').map(x=>({Id:x.Id,'状态':'已解除'}));
+    if(!rows.length){toast('没有生效中的封禁');return}
+    await api('ban',{method:'PATCH',body:rows});
+    toast('已解封');
+    loadBans();
+  }catch(e){toast('失败：'+e.message)}
+};
+
+async function makeTrial(feature,uses){
+  const code='RC-TRY-'+feature.toUpperCase().replace(/_/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+  await api('trial',{method:'POST',body:[{'卡号':code,'功能':feature,'次数':uses,'状态':'未用','绑定用户':'','使用时间':'','备注':'后台生成'}]});
+  return code;
+}
+$('#rwSend').onclick=async()=>{
+  const user=$('#rwUser').value.trim()||'*';const feature=$('#rwFeature').value;
+  try{
+    const code=await makeTrial(feature,1);
+    const title=$('#rwTitle').value.trim()||'送你一张体验卡';
+    const body=$('#rwBody').value.trim()||('体验卡：'+code+'\n在「邮箱」里点领取即可，不用激活码，直接在对应功能上使用。');
+    await api('mail',{method:'POST',body:[{'用户':user,'类型':'奖励','标题':title,'正文':body,'奖励':code,'领取':'','已读':'','发送人':'管理员','链接':''}]});
+    $('#trOut').value=code;
+    toast('已发送：'+code);
+  }catch(e){toast('失败：'+e.message)}
+};
+$('#rwPlain').onclick=async()=>{
+  const user=$('#rwUser').value.trim()||'*';
+  try{
+    await api('mail',{method:'POST',body:[{'用户':user,'类型':'系统','标题':$('#rwTitle').value.trim()||'系统通知','正文':$('#rwBody').value.trim(),'奖励':'','领取':'','已读':'','发送人':'管理员','链接':''}]});
+    toast('已发送通知');
+  }catch(e){toast('失败：'+e.message)}
+};
+
+async function loadTrials(){
+  const r=await api('trial',{query:q({limit:100,sort:'-Id'})});
+  const list=$('#trList');list.innerHTML='';
+  r.list.forEach(row=>{
+    const el=document.createElement('div');el.className='item';
+    el.innerHTML=`<div class="top"><code>${row['卡号']}</code>
+      <span class="pill">${row['功能']}</span>
+      <span class="pill ${row['状态']==='未用'?'ok':'bad'}">${row['状态']}</span>
+      <span style="margin-left:auto">${row['绑定用户']||'—'} · ${row['使用时间']||''}</span></div>`;
+    list.appendChild(el);
+  });
+}
+$('#trGen').onclick=async()=>{
+  const n=Math.min(200,parseInt($('#trCount').value||'10',10));
+  const uses=Math.max(1,parseInt($('#trUses').value||'1',10));
+  const feature=$('#trFeature').value;
+  const rows=[];const codes=[];
+  for(let i=0;i<n;i++){
+    const code='RC-TRY-'+feature.toUpperCase().replace(/_/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase()+Math.random().toString(36).slice(2,6).toUpperCase();
+    codes.push(code);
+    rows.push({'卡号':code,'功能':feature,'次数':uses,'状态':'未用','绑定用户':'','使用时间':'','备注':'后台生成'});
+  }
+  try{await api('trial',{method:'POST',body:rows});$('#trOut').value=codes.join('\n');toast('已生成 '+n+' 张');loadTrials();}
+  catch(e){toast('失败：'+e.message)}
+};
+$('#trLoad').onclick=()=>loadTrials().catch(e=>toast(e.message));
+$('#trCopy').onclick=()=>{navigator.clipboard.writeText($('#trOut').value);toast('已复制');};
+
+async function loadKeys(){
+  const r=await api('licenses',{query:q({limit:100,sort:'-Id'})});
+  const list=$('#keyList');list.innerHTML='';
+  r.list.forEach(row=>{
+    const el=document.createElement('div');el.className='item';
+    el.innerHTML=`<div class="top"><code>${row['激活码']}</code>
+      <span class="pill">${row['套餐']}</span>
+      <span class="pill ${row['状态']==='启用'?'ok':'bad'}">${row['状态']}</span>
+      <span class="pill">${row['模式']||'多次'}</span>
+      <span style="margin-left:auto">${row['绑定用户']||'—'} · 台数 ${row['台数']||1}</span></div>`;
+    list.appendChild(el);
+  });
+}
+$('#keyGen').onclick=async()=>{
+  const n=Math.min(300,parseInt($('#keyCount').value||'5',10));
+  const plan=$('#keyPlan').value;
+  const mode=$('#keyMode').value;
+  const seats=plan==='team'?10:3;
+  const rows=[];const codes=[];
+  for(let i=0;i<n;i++){
+    const code='RC-'+plan.slice(0,2).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase()+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+    codes.push(code);
+    rows.push({'激活码':code,'套餐':plan,'台数':seats,'已绑定机器':'','状态':'启用','备注':'后台生成 '+new Date().toISOString().slice(0,10),'模式':mode,'绑定用户':''});
+  }
+  try{await api('licenses',{method:'POST',body:rows});$('#keyOut').value=codes.join('\n');toast('已生成 '+n+' 个');loadKeys();}
+  catch(e){toast('失败：'+e.message)}
+};
+$('#keyLoad').onclick=()=>loadKeys().catch(e=>toast(e.message));
+</script>
+</body>
+</html>
