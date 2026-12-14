@@ -1,4 +1,4 @@
 {
   "min_version": "1.4.2.261213",
-  "notice": "1.4.1 及更早版本已停止服务，请升级。最新版 v1.4.3：新增账号、内置邮箱、一次性激活码与功能体验卡，主页公告与轮播可后台控制。下载：https://github.com/a13zhy/ResidualCleaner/releases/latest"
+  "notice": "1.4.1 及更早版本已停止服务，请升级。最新版 v1.4.4：重写深度扫描（跳过联接点、目录剪枝，实测 3 秒级）、修复文件名误判、新增孤儿残留识别与风险分级。下载：https://github.com/a13zhy/ResidualCleaner/releases/latest"
 }
