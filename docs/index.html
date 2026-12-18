@@ -14,7 +14,8 @@
 <meta property="og:image" content="free-support-20261218.png" />
 <meta property="og:url" content="https://a13zhy.github.io/ResidualCleaner/" />
 <meta name="twitter:card" content="summary_large_image" />
-<link rel="icon" href="home.png" />
+<link rel="icon" href="app-icon-64.png" />
+<link rel="apple-touch-icon" href="app-icon-512.png" />
 <style>
 
   :root{
@@ -147,6 +148,37 @@
   .faq-item.open .faq-a{max-height:240px;margin-top:8px}
   .faq-sign{color:var(--ink-3);font-weight:400}
 
+  /* 动图图标 */
+  .brand-gif{width:26px;height:26px;display:block}
+  .hero-badge{width:76px;height:76px;margin-bottom:16px;filter:drop-shadow(0 10px 22px rgba(31,95,208,.22))}
+
+  /* 下载区 */
+  .dl{border:1px solid var(--line);background:#fff}
+  .dl-row{display:grid;grid-template-columns:74px 1fr;gap:16px;padding:15px 18px;border-bottom:1px solid var(--line-2);align-items:center}
+  .dl-row>label{font-size:12px;color:var(--ink-3);letter-spacing:1px}
+  .dl-pick{display:flex;align-items:center;flex-wrap:wrap;gap:10px}
+  .dl-select{height:38px;border:1px solid var(--line);background:#fff;font-size:14px;padding:0 10px;min-width:250px;font-family:inherit;color:var(--ink)}
+  .dl-select:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+  .dl-meta{font-size:12px;color:var(--ink-3)}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{display:inline-flex;align-items:center;gap:7px;height:34px;padding:0 12px;border:1px solid var(--line);background:#fff;font-size:13px;cursor:pointer;transition:.15s;font-family:inherit;color:var(--ink)}
+  .chip:hover{border-color:#c9ced6}
+  .chip small{color:var(--ink-3);font-size:11.5px}
+  .chip[aria-pressed="true"]{border-color:var(--blue);background:#f2f7ff;color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset}
+  .chip[aria-pressed="true"] small{color:#5c7fb8}
+  .chip:disabled{opacity:.35;cursor:not-allowed}
+  .mirrors{display:grid;grid-template-columns:repeat(auto-fill,minmax(196px,1fr));gap:8px}
+  .mirror{border:1px solid var(--line);background:#fff;padding:9px 11px;cursor:pointer;font-size:13px;display:flex;justify-content:space-between;gap:8px;align-items:center;transition:.15s;font-family:inherit;color:var(--ink);text-align:left}
+  .mirror:hover{border-color:#c9ced6}
+  .mirror[aria-pressed="true"]{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue) inset;background:#f7faff}
+  .mirror .lat{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+  .mirror .lat.good{color:var(--green)}
+  .mirror .lat.bad{color:var(--orange)}
+  .mirror .rec{font-size:10px;background:var(--blue);color:#fff;padding:0 5px;line-height:15px}
+  .dl-actions{display:flex;flex-wrap:wrap;gap:10px;padding:16px 18px 6px;align-items:center}
+  .dl-hint{font-size:12px;color:var(--ink-3);padding:6px 18px 16px;line-height:1.65}
+  .dl-url{font-family:ui-monospace,Consolas,"Courier New",monospace;font-size:11.5px;color:var(--ink-3);word-break:break-all;border-top:1px dashed var(--line-2);margin-top:10px;padding-top:10px}
+
   footer{border-top:1px solid var(--line);background:#fff;padding:34px 0 46px}
   .foot{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap;font-size:12.5px;color:var(--ink-3)}
   .foot b{color:var(--ink-2);font-weight:500}
@@ -171,6 +203,18 @@
     .grid3,.grid2,.brands{grid-template-columns:1fr}
     h1{font-size:29px}
     h2{font-size:22px}
+    .brand-ver{display:none}
+    .nav-cta .btn:not(.btn-primary){display:none}
+    .nav-in{gap:10px}
+    .dl-row{grid-template-columns:1fr;gap:8px;padding:14px}
+    .dl-select{min-width:0;width:100%}
+    .mirrors{grid-template-columns:1fr}
+    .dl-actions{padding:14px 14px 4px}
+    .dl-actions .btn{width:100%}
+    .dl-hint{padding:4px 14px 14px}
+    .hero-badge{width:64px;height:64px}
+    .stats{grid-template-columns:1fr 1fr}
+    .stat{padding:18px 12px}
   }
 
 </style>
@@ -181,7 +225,7 @@
 <header class="nav">
   <div class="wrap nav-in">
     <div class="brand">
-      <span class="brand-mark"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="square"><path d="M4 13l5 5L20 7"/></svg></span>
+      <span class="brand-mark"><img class="brand-gif" src="app-icon-glow-xs.gif" alt="" /></span>
       <span class="brand-name">残留清理者</span>
       <span class="brand-ver">1.4.7.261218.1</span>
     </div>
@@ -189,12 +233,13 @@
       <a href="#why">它留下什么</a>
       <a href="#ability">能力</a>
       <a href="#brands">覆盖清单</a>
+      <a href="#download">下载</a>
       <a href="#pro">免费与支持</a>
       <a href="#faq">常见问题</a>
     </nav>
     <div class="nav-cta">
       <a class="btn" href="#pro">永久免费</a>
-      <a class="btn btn-primary" href="https://github.com/a13zhy/ResidualCleaner/releases/latest">下载</a>
+      <a class="btn btn-primary" href="#download">下载</a>
     </div>
   </div>
 </header>
@@ -203,15 +248,16 @@
   <div class="wrap hero-in">
     <div>
       <span class="tagline"><span class="dot"></span><span>360 / 2345 / 腾讯 / 金山 · 四系残留专治</span></span>
+      <img class="hero-badge" src="app-icon-glow.gif" alt="残留清理者图标" />
       <h1>卸载结束的地方，<br />才是<em>清理</em>开始的地方</h1>
       <p class="hero-sub">国产全家桶删了主程序，还会留下目录、服务、计划任务和写回程序。<b>残留清理者</b>按品牌成组清理，删除前先进隔离区，保留 7 天、随时还原。</p>
       <div class="hero-actions">
-        <a class="btn btn-primary btn-lg" href="https://github.com/a13zhy/ResidualCleaner/releases/latest">
-          <span>下载安装包</span><span style="opacity:.7;font-size:12px">≈12 MB</span>
+        <a class="btn btn-primary btn-lg" href="#download">
+          <span>选择版本下载</span><span style="opacity:.7;font-size:12px">12 / 39 MB</span>
         </a>
         <a class="btn btn-lg" href="https://wwbsq.lanzouq.com/b01i61fcvg" target="_blank" rel="noopener"><span>蓝奏云文件夹</span></a>
       </div>
-      <p class="hero-note">Windows 10 / 11 x64 · 需 .NET 8 桌面运行时 · 蓝奏云提取码 <b>1234</b> · GitHub 与蓝奏云同步发布</p>
+      <p class="hero-note">Windows 10 / 11 x64 · 在线安装包会自动补装 .NET 8，也可直接选「离线完整包」 · 蓝奏云提取码 <b>1234</b> · GitHub 与蓝奏云同步发布</p>
       <p class="warn" style="margin-top:12px">1.4.1 及更早版本已停止服务：旧版打开即提示升级，任何功能都不再放行。账号、邮箱与反馈系统已补齐，1.4.4 重写深度扫描并修复文件名误判，1.4.5 把更新通道换成多条链路 + 多线程分段下载，后续版本持续优化版本比较、控件样式、评价反馈与卸载引擎——<b>现在全部功能永久免费</b>：全盘深度扫描、孤儿残留识别、对比报告、24 小时防写回、机房批量均直接开放，不需要激活码、体验卡或台数授权。</p>
     </div>
     <div class="hero-shot">
@@ -379,7 +425,53 @@
   </div>
 </section>
 
-<section class="alt" id="pro">
+<section class="alt" id="download">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">DOWNLOAD</div>
+        <h2>选版本、选包型、选链路</h2>
+      </div>
+      <p class="sec-desc">13 个带安装包的版本都在这里。默认给最新版：在线安装包会自动补装 .NET 8；没网或装到内网机器，就选离线完整包；只想解压即用，选 ZIP。</p>
+    </div>
+
+    <div class="dl">
+      <div class="dl-row">
+        <label for="dlVer">版本</label>
+        <div class="dl-pick">
+          <select id="dlVer" class="dl-select" aria-label="选择版本"></select>
+          <span class="dl-meta" id="dlVerMeta"></span>
+        </div>
+      </div>
+
+      <div class="dl-row">
+        <label>文件</label>
+        <div class="chips" id="dlFiles" role="group" aria-label="选择文件类型"></div>
+      </div>
+
+      <div class="dl-row">
+        <label>下载链路</label>
+        <div class="mirrors" id="dlMirrors" role="group" aria-label="选择下载链路"></div>
+      </div>
+
+      <div class="dl-actions">
+        <a id="dlGo" class="btn btn-primary btn-lg" href="#" rel="noopener">开始下载</a>
+        <button id="dlTest" class="btn btn-lg" type="button">测速选节点</button>
+        <a class="btn btn-lg" href="https://wwbsq.lanzouq.com/b01i61fcvg" target="_blank" rel="noopener">去蓝奏云（提取码 1234）</a>
+      </div>
+
+      <div class="dl-hint" id="dlHint">
+        测速只测「首字节延迟」，用 4 次 HEAD 请求取最快值——它反映节点响应快慢，不等于实际下载速度（GitHub 会把文件重定向到对象存储，浏览器跨域拿不到真实带宽）。<br />
+        加速节点由第三方公益服务提供、随时可能失效；下载异常就切回 GitHub 直连或蓝奏云。
+      </div>
+      <div class="dl-url" id="dlUrl"></div>
+    </div>
+
+    <p style="font-size:12.5px;color:var(--ink-3);margin-top:14px">1.3.3 / 1.3.0 等早期标签只打了 tag、没附二进制文件，需要旧版源码请到仓库 Tags 页查看。校验值见各版本附带的 <span class="num">SHA256SUMS.txt</span>（1.4.1 及更早未附）。</p>
+  </div>
+</section>
+
+<section id="pro">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -455,7 +547,7 @@
       </div>
       <div class="faq-item">
         <div class="faq-q"><span>为什么装完要 .NET 8？</span><span class="faq-sign">+</span></div>
-        <div class="faq-a">界面用 Avalonia 12，运行时独立发布体积太大，所以做成了框架依赖包，12 MB 左右；没有运行时会提示你去装一次。</div>
+        <div class="faq-a">界面用 Avalonia 12，运行时独立发布体积太大，所以做成了框架依赖包。在线安装包发现缺 .NET 8 会自动下载并静默安装；完全离线的机器直接选 39 MB 的「离线完整包」，运行时已经内置。</div>
       </div>
       <div class="faq-item">
         <div class="faq-q"><span>能清聊天记录吗？</span><span class="faq-sign">+</span></div>
@@ -507,6 +599,236 @@
       }
     });
   });
+</script>
+
+<script>
+(function () {
+  var BASE = 'https://github.com/a13zhy/ResidualCleaner/releases/download/';
+
+  var RELS = [
+    { v: 'v1.4.7.261218.1',    d: '2026-12-18', zip: 12538072, setup: 12561920, full: 41013248, sum: 782,  note: '最新版' },
+    { v: 'v1.4.6.261217.1',    d: '2026-12-17', zip: 12538244, setup: 12556800, full: 0,        sum: 668,  note: '' },
+    { v: 'v1.4.5.261214.12',   d: '2026-12-15', zip: 12554015, setup: 12572160, full: 0,        sum: 232,  note: '' },
+    { v: 'v1.4.5.261214.11',   d: '2026-12-14', zip: 12553727, setup: 12571648, full: 0,        sum: 232,  note: '' },
+    { v: 'v1.4.5.261214',      d: '2026-12-14', zip: 12553063, setup: 12571136, full: 0,        sum: 226,  note: '' },
+    { v: 'v1.4.4.261214',      d: '2026-12-14', zip: 12186469, setup: 12204544, full: 0,        sum: 226,  note: '' },
+    { v: 'v1.4.3.261214',      d: '2026-12-13', zip: 12537281, setup: 12555264, full: 0,        sum: 226,  note: '' },
+    { v: 'v1.4.2.261213',      d: '2026-12-13', zip: 12152700, setup: 12170752, full: 0,        sum: 226,  note: '' },
+    { v: 'v1.4.1.261213',      d: '2026-12-13', zip: 12505538, setup: 12523520, full: 0,        sum: 0,    note: '归档' },
+    { v: 'v1.4.0.261212',      d: '2026-12-12', zip: 12505076, setup: 12545024, full: 0,        sum: 0,    note: '归档' },
+    { v: 'v1.3.12.261212',     d: '2026-12-18', zip: 11940798, setup: 11980800, full: 0,        sum: 0,    note: '归档' },
+    { v: 'v1.3.11.261212',     d: '2026-12-12', zip: 11940830, setup: 11980800, full: 0,        sum: 0,    note: '归档' },
+    { v: 'v1.3.9.261211',      d: '2026-12-18', zip: 11914766, setup: 11954688, full: 0,        sum: 0,    note: '归档' }
+  ];
+
+  var FILES = [
+    { id: 'setup', label: '在线安装包', ext: '-setup.exe',          hint: '自动补装 .NET 8' },
+    { id: 'full',  label: '离线完整包', ext: '-full-setup.exe',     hint: '内置 .NET 8' },
+    { id: 'zip',   label: '免安装 ZIP', ext: '-win64.zip',          hint: '解压即用' },
+    { id: 'sum',   label: '校验文件',   ext: null,                  hint: 'SHA256' }
+  ];
+
+  var MIRRORS = [
+    { id: 'github',  name: 'GitHub 直连',      wrap: function (u) { return u; } },
+    { id: 'ghfast',  name: 'ghfast.top',       wrap: function (u) { return 'https://ghfast.top/' + u; } },
+    { id: 'ghproxy', name: 'gh-proxy.com',     wrap: function (u) { return 'https://gh-proxy.com/' + u; } },
+    { id: 'ghnet',   name: 'ghproxy.net',      wrap: function (u) { return 'https://ghproxy.net/' + u; } }
+  ];
+
+  var state = { ver: 0, file: 'setup', mirror: 'github', lat: {} };
+
+  var $ver = document.getElementById('dlVer');
+  var $verMeta = document.getElementById('dlVerMeta');
+  var $files = document.getElementById('dlFiles');
+  var $mirrors = document.getElementById('dlMirrors');
+  var $go = document.getElementById('dlGo');
+  var $test = document.getElementById('dlTest');
+  var $hint = document.getElementById('dlHint');
+  var $url = document.getElementById('dlUrl');
+
+  function mb(n) {
+    if (!n) return '';
+    return n >= 1048576 ? (n / 1048576).toFixed(1) + ' MB' : Math.round(n / 1024) + ' KB';
+  }
+
+  function assetName(rel, fileId) {
+    if (fileId === 'sum') return rel.sum ? 'SHA256SUMS.txt' : null;
+    var f = FILES.filter(function (x) { return x.id === fileId; })[0];
+    return rel[fileId] ? 'ResidualCleaner-' + rel.v + f.ext : null;
+  }
+
+  function currentRel() { return RELS[state.ver]; }
+
+  function rawUrl() {
+    var rel = currentRel();
+    var name = assetName(rel, state.file);
+    return name ? BASE + rel.v + '/' + name : null;
+  }
+
+  function mirrorUrl(id, raw) {
+    var m = MIRRORS.filter(function (x) { return x.id === id; })[0] || MIRRORS[0];
+    return m.wrap(raw);
+  }
+
+  function renderVersions() {
+    $ver.innerHTML = RELS.map(function (r, i) {
+      var label = r.v.replace(/^v/, '') + '  ·  ' + r.d + (r.note ? '  ·  ' + r.note : '');
+      return '<option value="' + i + '">' + label + '</option>';
+    }).join('');
+  }
+
+  function renderFiles() {
+    var rel = currentRel();
+    $files.innerHTML = FILES.map(function (f) {
+      var size = f.id === 'sum' ? rel.sum : rel[f.id];
+      var dis = size ? '' : ' disabled';
+      var pressed = (f.id === state.file) ? 'true' : 'false';
+      return '<button type="button" class="chip" data-file="' + f.id + '" aria-pressed="' + pressed + '"' + dis + '>' +
+        '<span>' + f.label + '</span>' +
+        '<small>' + (size ? mb(size) : '无') + '</small>' +
+        '</button>';
+    }).join('');
+
+    var idx = FILES.filter(function (x) { return x.id === state.file; })[0];
+    var size = idx && (state.file === 'sum' ? rel.sum : rel[state.file]);
+    if (!size) {
+      state.file = rel.setup ? 'setup' : (rel.zip ? 'zip' : 'sum');
+      renderFiles();
+      return;
+    }
+    $verMeta.textContent = rel.d + ' 发布' + (rel.sum ? ' · 附校验文件' : ' · 未附校验文件');
+  }
+
+  function renderMirrors() {
+    var recommended = null;
+    var best = Infinity;
+    MIRRORS.forEach(function (m) {
+      var v = state.lat[m.id];
+      if (typeof v === 'number' && v >= 0 && v < best) { best = v; recommended = m.id; }
+    });
+
+    $mirrors.innerHTML = MIRRORS.map(function (m) {
+      var v = state.lat[m.id];
+      var cls = 'lat', txt = '未测';
+      if (typeof v === 'number') {
+        if (v < 0) { cls = 'lat bad'; txt = '超时'; }
+        else { cls = v <= 800 ? 'lat good' : 'lat'; txt = v + ' ms'; }
+      }
+      var rec = (m.id === recommended) ? '<span class="rec">推荐</span>' : '';
+      var pressed = (m.id === state.mirror) ? 'true' : 'false';
+      return '<button type="button" class="mirror" data-mirror="' + m.id + '" aria-pressed="' + pressed + '">' +
+        '<span>' + m.name + '</span><span class="' + cls + '">' + txt + rec + '</span></button>';
+    }).join('');
+
+    if (recommended && state.mirror !== recommended) {
+      state.mirror = recommended;
+      renderMirrors();
+      return;
+    }
+    paintGo();
+  }
+
+  function paintGo() {
+    var raw = rawUrl();
+    if (!raw) {
+      $go.setAttribute('href', '#');
+      $go.style.opacity = '.5';
+      $url.textContent = '该版本没有可下载的文件。';
+      return;
+    }
+    $go.style.opacity = '1';
+    var full = mirrorUrl(state.mirror, raw);
+    $go.setAttribute('href', full);
+    $url.textContent = full;
+  }
+
+  function probe(url, timeout) {
+    var ctrl = typeof AbortController !== 'undefined' ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, timeout);
+    var t0 = (window.performance && performance.now) ? performance.now() : Date.now();
+    var opt = { method: 'HEAD', mode: 'no-cors', cache: 'no-store', redirect: 'follow' };
+    if (ctrl) opt.signal = ctrl.signal;
+    return fetch(url, opt).then(function () {
+      clearTimeout(timer);
+      var t1 = (window.performance && performance.now) ? performance.now() : Date.now();
+      return Math.round(t1 - t0);
+    }).catch(function () {
+      clearTimeout(timer);
+      return -1;
+    });
+  }
+
+  function runTest() {
+    var raw = rawUrl();
+    if (!raw) return;
+    $test.disabled = true;
+    $test.textContent = '测速中…';
+    state.lat = {};
+    renderMirrors();
+
+    var jobs = MIRRORS.map(function (m) {
+      var u = m.wrap(raw);
+      return probe(u, 6000).then(function (a) {
+        return probe(u, 6000).then(function (b) {
+          var v = (a < 0 ? b : (b < 0 ? a : Math.min(a, b)));
+          state.lat[m.id] = v;
+          renderMirrors();
+        });
+      });
+    });
+
+    Promise.all(jobs).then(function () {
+      $test.disabled = false;
+      $test.textContent = '重新测速';
+      var ok = Object.keys(state.lat).filter(function (k) { return state.lat[k] >= 0; }).length;
+      $hint.innerHTML = ok
+        ? '本次测到 ' + ok + ' 条可用链路，已自动选中延迟最低的一条。延迟只代表节点响应速度；文件实际速度受带宽、时段和 GitHub 对象存储影响。'
+        : '四条链路都没反应：可能被网络策略拦掉了。请改用下面的蓝奏云，或在浏览器里直接打开 GitHub Releases 页。';
+    });
+  }
+
+  $ver.addEventListener('change', function () {
+    state.ver = parseInt($ver.value, 10) || 0;
+    state.lat = {};
+    state.mirror = 'github';
+    renderFiles();
+    renderMirrors();
+    try { localStorage.setItem('rc_dl_ver', String(state.ver)); } catch (e) {}
+  });
+
+  $files.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.chip') : null;
+    if (!btn || btn.disabled) return;
+    state.file = btn.getAttribute('data-file');
+    state.lat = {};
+    state.mirror = 'github';
+    renderFiles();
+    renderMirrors();
+    try { localStorage.setItem('rc_dl_file', state.file); } catch (e) {}
+  });
+
+  $mirrors.addEventListener('click', function (e) {
+    var btn = e.target.closest ? e.target.closest('.mirror') : null;
+    if (!btn) return;
+    state.mirror = btn.getAttribute('data-mirror');
+    renderMirrors();
+  });
+
+  $test.addEventListener('click', runTest);
+
+  renderVersions();
+
+  try {
+    var sv = parseInt(localStorage.getItem('rc_dl_ver'), 10);
+    var sf = localStorage.getItem('rc_dl_file');
+    if (!isNaN(sv) && sv >= 0 && sv < RELS.length) state.ver = sv;
+    if (sf && FILES.some(function (f) { return f.id === sf; })) state.file = sf;
+  } catch (e) {}
+
+  $ver.value = String(state.ver);
+  renderFiles();
+  renderMirrors();
+})();
 </script>
 
 </body>
